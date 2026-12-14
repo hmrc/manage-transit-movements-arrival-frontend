@@ -32,13 +32,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ContactPersonNameController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: ArrivalNavigatorProvider,
-  formProvider: NameFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: ContactPersonNameView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: ArrivalNavigatorProvider,
+    formProvider: NameFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: ContactPersonNameView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -54,8 +54,8 @@ class ContactPersonNameController @Inject() (
       Ok(view(preparedForm, mrn, mode))
   }
 
-  def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(mrn).async {
-    implicit request =>
+  def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(mrn).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
@@ -65,5 +65,6 @@ class ContactPersonNameController @Inject() (
             ContactPersonNamePage.writeToUserAnswers(value).writeToSession(sessionRepository).navigateWith(navigator)
           }
         )
-  }
+    }
+
 }

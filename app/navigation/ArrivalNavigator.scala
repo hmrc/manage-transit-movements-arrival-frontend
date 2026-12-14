@@ -26,6 +26,7 @@ class ArrivalNavigatorProviderImpl @Inject() extends ArrivalNavigatorProvider {
 
   override def apply(mode: Mode): UserAnswersNavigator =
     new ArrivalNavigator(mode)
+
 }
 
 trait ArrivalNavigatorProvider {
@@ -36,6 +37,7 @@ class ArrivalNavigator(override val mode: Mode) extends UserAnswersNavigator {
 
   override type T = ArrivalDomain
 
-  implicit override val reader: Read[ArrivalDomain] =
+  override implicit val reader: Read[ArrivalDomain] =
     ArrivalDomain.userAnswersReader
+
 }

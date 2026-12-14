@@ -27,11 +27,11 @@ class AnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit messages: Mes
   def mrn: MovementReferenceNumber = userAnswers.mrn
 
   protected def getAnswerAndBuildRow[T](
-    page: QuestionPage[T],
-    formatAnswer: T => Content,
-    prefix: String,
-    id: Option[String],
-    args: Any*
+      page: QuestionPage[T],
+      formatAnswer: T => Content,
+      prefix: String,
+      id: Option[String],
+      args: Any*
   )(implicit rds: Reads[T]): Option[SummaryListRow] =
     for {
       answer <- userAnswers.get(page)
@@ -43,4 +43,5 @@ class AnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit messages: Mes
       call = call,
       args = args*
     )
+
 }

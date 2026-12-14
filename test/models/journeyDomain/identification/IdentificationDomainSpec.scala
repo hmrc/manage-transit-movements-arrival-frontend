@@ -112,4 +112,5 @@ class IdentificationDomainSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

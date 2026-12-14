@@ -25,7 +25,7 @@ import scala.concurrent.Future
 
 @Singleton
 class SessionRepository @Inject() (
-  cacheConnector: CacheConnector
+    cacheConnector: CacheConnector
 ) {
 
   def get(mrn: String)(implicit hc: HeaderCarrier): Future[Option[UserAnswers]] =

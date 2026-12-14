@@ -32,46 +32,48 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AuthorisationReferenceNumberController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: ArrivalNavigatorProvider,
-  formProvider: AuthorisationRefNoFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: AuthorisationReferenceNumberView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: ArrivalNavigatorProvider,
+    formProvider: AuthorisationRefNoFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: AuthorisationReferenceNumberView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] =
     actions
-      .requireData(mrn) {
-        implicit request =>
-          val form = formProvider("identification.authorisation.authorisationReferenceNumber")
+      .requireData(mrn) { implicit request =>
+        val form = formProvider("identification.authorisation.authorisationReferenceNumber")
 
-          val preparedForm = request.userAnswers.get(AuthorisationReferenceNumberPage) match {
-            case None        => form
-            case Some(value) => form.fill(value)
-          }
+        val preparedForm = request.userAnswers.get(AuthorisationReferenceNumberPage) match {
+          case None        => form
+          case Some(value) => form.fill(value)
+        }
 
-          Ok(view(preparedForm, mrn, mode))
+        Ok(view(preparedForm, mrn, mode))
       }
 
   def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] =
     actions
       .requireData(mrn)
-      .async {
-        implicit request =>
-          val form = formProvider("identification.authorisation.authorisationReferenceNumber")
+      .async { implicit request =>
+        val form = formProvider("identification.authorisation.authorisationReferenceNumber")
 
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, mode))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode)
-                AuthorisationReferenceNumberPage.writeToUserAnswers(value).writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, mode))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode)
+              AuthorisationReferenceNumberPage
+                .writeToUserAnswers(value)
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
+
 }

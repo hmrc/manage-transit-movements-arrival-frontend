@@ -72,4 +72,5 @@ class SubmissionServiceSpec extends SpecBase with BeforeAndAfterEach {
       }
     }
   }
+
 }

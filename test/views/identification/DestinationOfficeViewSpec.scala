@@ -36,23 +36,28 @@ class DestinationOfficeViewSpec extends InputSelectViewBehaviours[CustomsOffice]
   override def applyView(form: Form[CustomsOffice]): HtmlFormat.Appendable =
     injector.instanceOf[DestinationOfficeView].apply(form, mrn, values, NormalMode)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[CustomsOffice] = arbitraryCustomsOffice
+  override implicit val arbitraryT: Arbitrary[CustomsOffice] = arbitraryCustomsOffice
 
   override val prefix: String = "identification.destinationOffice"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Arrivals")
+  behave.like(pageWithSectionCaption("Arrivals"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is the customs office where the transit movement ends. It may not be where the goods complete their journey.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is the customs office where the transit movement ends. It may not be where the goods complete their journey."
+    )
+  )
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithHint("Enter the office location or code, like Dover or GB000060.")
+  behave.like(pageWithHint("Enter the office location or code, like Dover or GB000060."))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

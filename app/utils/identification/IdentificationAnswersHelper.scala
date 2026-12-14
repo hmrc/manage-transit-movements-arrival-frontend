@@ -19,14 +19,19 @@ package utils.identification
 import models.identification.ProcedureType
 import models.reference.CustomsOffice
 import models.{Mode, UserAnswers}
-import pages.identification.{AuthorisationReferenceNumberPage, DestinationOfficePage, IdentificationNumberPage, IsSimplifiedProcedurePage}
+import pages.identification.{
+  AuthorisationReferenceNumberPage,
+  DestinationOfficePage,
+  IdentificationNumberPage,
+  IsSimplifiedProcedurePage
+}
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.AnswersHelper
 
 class IdentificationAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode
+    userAnswers: UserAnswers,
+    mode: Mode
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers, mode) {
 
@@ -70,8 +75,9 @@ class IdentificationAnswersHelper(
 object IdentificationAnswersHelper {
 
   def apply(
-    userAnswers: UserAnswers,
-    mode: Mode
+      userAnswers: UserAnswers,
+      mode: Mode
   )(implicit messages: Messages): IdentificationAnswersHelper =
     new IdentificationAnswersHelper(userAnswers, mode)
+
 }

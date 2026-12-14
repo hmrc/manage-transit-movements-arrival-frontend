@@ -21,7 +21,11 @@ import controllers.locationOfGoods.routes
 import models.reference.QualifierOfIdentification
 import models.{Mode, UserAnswers}
 import pages.QuestionPage
-import pages.sections.locationOfGoods.{ContactPersonSection, LocationOfGoodsSection, QualifierOfIdentificationDetailsSection}
+import pages.sections.locationOfGoods.{
+  ContactPersonSection,
+  LocationOfGoodsSection,
+  QualifierOfIdentificationDetailsSection
+}
 import play.api.libs.json.JsPath
 import play.api.mvc.Call
 
@@ -45,8 +49,10 @@ case object QualifierOfIdentificationPage extends QuestionPage[QualifierOfIdenti
       }
 
     value match {
-      case Some(value) => userAnswers.remove(QualifierOfIdentificationDetailsSection).flatMap(removeContactPerson(value, _))
-      case _           => super.cleanup(value, userAnswers)
+      case Some(value) =>
+        userAnswers.remove(QualifierOfIdentificationDetailsSection).flatMap(removeContactPerson(value, _))
+      case _ => super.cleanup(value, userAnswers)
     }
   }
+
 }

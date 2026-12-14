@@ -31,4 +31,5 @@ case object AuthorisationReferenceNumberPage extends QuestionPage[String] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AuthorisationReferenceNumberController.onPageLoad(userAnswers.mrn, mode))
+
 }

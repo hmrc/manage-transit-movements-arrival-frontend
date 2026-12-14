@@ -33,13 +33,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IsSimplifiedProcedureController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: ArrivalNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: IsSimplifiedProcedureView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: ArrivalNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: IsSimplifiedProcedureView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -56,16 +56,20 @@ class IsSimplifiedProcedureController @Inject() (
       Ok(view(preparedForm, mrn, ProcedureType.values, mode))
   }
 
-  def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(mrn).async {
-    implicit request =>
+  def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(mrn).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
           formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, ProcedureType.values, mode))),
           value => {
             val navigator: UserAnswersNavigator = navigatorProvider(mode)
-            IsSimplifiedProcedurePage.writeToUserAnswers(value).writeToSession(sessionRepository).navigateWith(navigator)
+            IsSimplifiedProcedurePage
+              .writeToUserAnswers(value)
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
           }
         )
-  }
+    }
+
 }

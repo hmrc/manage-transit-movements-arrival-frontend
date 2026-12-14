@@ -26,7 +26,7 @@ import viewModels.identification.IdentificationAnswersViewModel.IdentificationAn
 class IdentificationAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
   "identification section" - {
-    "must have 5 rows" in {
+    "must have 5 rows" in
       forAll(arbitrary[Mode], arbitraryIdentificationAnswers(emptyUserAnswers), arbitrary[String]) {
         (mode, answers, refNum) =>
           val userAnswers = answers.setValue(AuthorisationReferenceNumberPage, refNum)
@@ -36,6 +36,6 @@ class IdentificationAnswersViewModelSpec extends SpecBase with AppWithDefaultMoc
           section.rows.size mustEqual 5
           section.addAnotherLink must not be defined
       }
-    }
   }
+
 }

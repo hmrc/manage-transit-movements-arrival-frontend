@@ -18,7 +18,12 @@ package forms
 
 import forms.mappings.Mappings
 import models.Coordinates
-import models.domain.StringFieldRegex.{coordinateFormatRegex, coordinatesCharacterRegex, coordinatesLatitudeMaxRegex, coordinatesLongitudeMaxRegex}
+import models.domain.StringFieldRegex.{
+  coordinateFormatRegex,
+  coordinatesCharacterRegex,
+  coordinatesLatitudeMaxRegex,
+  coordinatesLongitudeMaxRegex
+}
 import play.api.data.Form
 import play.api.data.Forms.mapping
 
@@ -51,8 +56,7 @@ class CoordinatesFormProvider @Inject() extends Mappings {
               )
             )
         }
-      )(Coordinates.apply)(
-        c => Some(Tuple.fromProductTyped(c))
-      )
+      )(Coordinates.apply)(c => Some(Tuple.fromProductTyped(c)))
     )
+
 }

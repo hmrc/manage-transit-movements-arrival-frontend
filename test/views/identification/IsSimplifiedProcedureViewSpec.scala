@@ -41,15 +41,15 @@ class IsSimplifiedProcedureViewSpec extends RadioViewBehaviours[ProcedureType] {
 
   override def values: Seq[ProcedureType] = ProcedureType.values
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Arrivals")
+  behave.like(pageWithSectionCaption("Arrivals"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

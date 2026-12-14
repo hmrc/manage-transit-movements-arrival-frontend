@@ -92,9 +92,9 @@ class UnlocodeControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockUnLocodesService.doesUnLocodeExist(any())(any())) `thenReturn` Future.successful(true)
+      when(mockUnLocodesService.doesUnLocodeExist(any())(any())).`thenReturn`(Future.successful(true))
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -110,9 +110,9 @@ class UnlocodeControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
 
     "must return a Bad Request and errors when value does not exist in the reference data collection" in {
 
-      when(mockUnLocodesService.doesUnLocodeExist(any())(any())) `thenReturn` Future.successful(false)
+      when(mockUnLocodesService.doesUnLocodeExist(any())(any())).`thenReturn`(Future.successful(false))
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -121,7 +121,8 @@ class UnlocodeControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
       val request = FakeRequest(POST, unlocodeRoute)
         .withFormUrlEncodedBody(("value", unknownAnswer))
 
-      val filledForm = form.bind(Map("value" -> unknownAnswer)).withError(FormError("value", s"$prefix.error.not.exists"))
+      val filledForm =
+        form.bind(Map("value" -> unknownAnswer)).withError(FormError("value", s"$prefix.error.not.exists"))
 
       val result = route(app, request).value
 
@@ -179,4 +180,5 @@ class UnlocodeControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad(Some(mrn)).url
     }
   }
+
 }

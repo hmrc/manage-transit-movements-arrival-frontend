@@ -34,28 +34,32 @@ class IdentificationNumberViewSpec extends InputTextViewBehaviours[String] {
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
     injector.instanceOf[IdentificationNumberView].apply(form, mrn, NormalMode)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Arrivals")
+  behave.like(pageWithSectionCaption("Arrivals"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "EORI number stands for Economic Operators Registration and Identification number. Both EORIs and TINs are unique references used to identify a business or individual that trades internationally in the EU."
+  behave.like(
+    pageWithContent(
+      "p",
+      "EORI number stands for Economic Operators Registration and Identification number. Both EORIs and TINs are unique references used to identify a business or individual that trades internationally in the EU."
+    )
   )
 
-  behave like pageWithContent("p", "The consignee is the person or organisation receiving the goods.")
+  behave.like(pageWithContent("p", "The consignee is the person or organisation receiving the goods."))
 
-  behave like pageWithHint(
-    "This number can be up to 17 characters long and include both letters and numbers. For example, GB123456789000."
+  behave.like(
+    pageWithHint(
+      "This number can be up to 17 characters long and include both letters and numbers. For example, GB123456789000."
+    )
   )
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

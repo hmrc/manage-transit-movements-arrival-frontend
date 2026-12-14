@@ -31,4 +31,5 @@ case object ContactPersonNamePage extends QuestionPage[String] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.ContactPersonNameController.onPageLoad(userAnswers.mrn, mode))
+
 }

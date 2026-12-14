@@ -46,17 +46,17 @@ class TypeOfLocationViewSpec extends RadioViewBehaviours[TypeOfLocation] {
     TypeOfLocation("D", "Other")
   )
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Arrivals - Location of goods")
+  behave.like(pageWithSectionCaption("Arrivals - Location of goods"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithContent("p", "This is their location at the end of the transit movement.")
+  behave.like(pageWithContent("p", "This is their location at the end of the transit movement."))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

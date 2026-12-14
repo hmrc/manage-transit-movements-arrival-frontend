@@ -20,7 +20,7 @@ import cats.Order
 import config.FrontendAppConfig
 import models.Selectable
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 case class Nationality(code: String, description: String) extends Selectable {
 
@@ -31,10 +31,8 @@ case class Nationality(code: String, description: String) extends Selectable {
 
 object Nationality {
 
-  def reads: Reads[Nationality] = (
-    (__ \ "key").read[String] and
-      (__ \ "value").read[String]
-  )(Nationality.apply)
+  def reads: Reads[Nationality] =
+    (__ \ "key").read[String].and((__ \ "value").read[String])(Nationality.apply)
 
   implicit val format: Format[Nationality] = Json.format[Nationality]
 

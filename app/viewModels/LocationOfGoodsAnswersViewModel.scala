@@ -53,5 +53,7 @@ object LocationOfGoodsAnswersViewModel {
 
       new LocationOfGoodsAnswersViewModel(section)
     }
+
   }
+
 }

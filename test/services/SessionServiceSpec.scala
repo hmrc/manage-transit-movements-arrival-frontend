@@ -28,13 +28,11 @@ class SessionServiceSpec extends SpecBase with Generators {
 
   "get" - {
     "when MRN exists" - {
-      "must return Some value" in {
-        forAll(arbitrary[String]) {
-          value =>
-            implicit val request: FakeRequest[?] = fakeRequest.withSession(SessionService.key -> value)
-            sessionService.get.get mustEqual value
+      "must return Some value" in
+        forAll(arbitrary[String]) { value =>
+          implicit val request: FakeRequest[?] = fakeRequest.withSession(SessionService.key -> value)
+          sessionService.get.get mustEqual value
         }
-      }
     }
 
     "when MRN does not exist" - {
@@ -82,4 +80,5 @@ class SessionServiceSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

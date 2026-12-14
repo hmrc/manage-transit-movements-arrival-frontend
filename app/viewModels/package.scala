@@ -22,4 +22,5 @@ package object viewModels {
 
     def toSeq: Seq[Section] = Seq(section)
   }
+
 }

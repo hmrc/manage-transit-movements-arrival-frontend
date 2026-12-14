@@ -25,26 +25,31 @@ import play.api.mvc.{ActionBuilder, AnyContent, Call, DefaultActionBuilder}
 import javax.inject.Inject
 
 class Actions @Inject() (
-  defaultActionBuilder: DefaultActionBuilder,
-  identifierAction: IdentifierAction,
-  dataRetrievalActionProvider: DataRetrievalActionProvider,
-  dataRequiredAction: DataRequiredActionProvider,
-  indexRequiredAction: IndexRequiredActionProvider,
-  lockAction: LockActionProvider
+    defaultActionBuilder: DefaultActionBuilder,
+    identifierAction: IdentifierAction,
+    dataRetrievalActionProvider: DataRetrievalActionProvider,
+    dataRequiredAction: DataRequiredActionProvider,
+    indexRequiredAction: IndexRequiredActionProvider,
+    lockAction: LockActionProvider
 ) {
 
   def identify(): ActionBuilder[IdentifierRequest, AnyContent] =
-    defaultActionBuilder andThen identifierAction
+    defaultActionBuilder.andThen(identifierAction)
 
   def getData(mrn: MovementReferenceNumber): ActionBuilder[OptionalDataRequest, AnyContent] =
-    identify() andThen dataRetrievalActionProvider(mrn)
+    identify().andThen(dataRetrievalActionProvider(mrn))
 
   def requireData(mrn: MovementReferenceNumber): ActionBuilder[DataRequest, AnyContent] =
-    getData(mrn) andThen dataRequiredAction(mrn, ignoreSubmissionStatus = false) andThen lockAction()
+    getData(mrn).andThen(dataRequiredAction(mrn, ignoreSubmissionStatus = false)).andThen(lockAction())
 
   def requireDataNoLock(mrn: MovementReferenceNumber): ActionBuilder[DataRequest, AnyContent] =
-    getData(mrn) andThen dataRequiredAction(mrn, ignoreSubmissionStatus = true)
+    getData(mrn).andThen(dataRequiredAction(mrn, ignoreSubmissionStatus = true))
 
-  def requireIndex(mrn: MovementReferenceNumber, section: Section[JsObject], addAnother: => Call): ActionBuilder[DataRequest, AnyContent] =
-    requireData(mrn) andThen indexRequiredAction(section, addAnother)
+  def requireIndex(
+      mrn: MovementReferenceNumber,
+      section: Section[JsObject],
+      addAnother: => Call
+  ): ActionBuilder[DataRequest, AnyContent] =
+    requireData(mrn).andThen(indexRequiredAction(section, addAnother))
+
 }

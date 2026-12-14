@@ -26,4 +26,5 @@ case class ReaderSuccess[A](value: A, pages: Pages) {
 
   def toOption: ReaderSuccess[Option[A]] =
     to(Option(_))
+
 }

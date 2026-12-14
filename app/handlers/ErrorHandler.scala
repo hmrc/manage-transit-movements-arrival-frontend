@@ -67,4 +67,5 @@ class ErrorHandler extends HttpErrorHandler with Logging {
       ),
       ex
     )
+
 }

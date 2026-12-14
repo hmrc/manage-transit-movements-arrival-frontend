@@ -32,44 +32,46 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ContactPersonTelephoneController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: ArrivalNavigatorProvider,
-  formProvider: TelephoneNumberFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  view: ContactPersonTelephoneView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: ArrivalNavigatorProvider,
+    formProvider: TelephoneNumberFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    view: ContactPersonTelephoneView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(mrn)
-    .andThen(getMandatoryPage(ContactPersonNamePage)) {
-      implicit request =>
-        val form = formProvider("locationOfGoods.contactPersonTelephone", request.arg)
-        val preparedForm = request.userAnswers.get(ContactPersonTelephonePage) match {
-          case None        => form
-          case Some(value) => form.fill(value)
-        }
-        Ok(view(preparedForm, mrn, request.arg, mode))
+    .andThen(getMandatoryPage(ContactPersonNamePage)) { implicit request =>
+      val form = formProvider("locationOfGoods.contactPersonTelephone", request.arg)
+      val preparedForm = request.userAnswers.get(ContactPersonTelephonePage) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
+      Ok(view(preparedForm, mrn, request.arg, mode))
     }
 
   def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(mrn)
     .andThen(getMandatoryPage(ContactPersonNamePage))
-    .async {
-      implicit request =>
-        val form = formProvider("locationOfGoods.contactPersonTelephone", request.arg)
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, request.arg, mode))),
-            value => {
-              val navigator: UserAnswersNavigator = navigatorProvider(mode)
-              ContactPersonTelephonePage.writeToUserAnswers(value).writeToSession(sessionRepository).navigateWith(navigator)
-            }
-          )
+    .async { implicit request =>
+      val form = formProvider("locationOfGoods.contactPersonTelephone", request.arg)
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, request.arg, mode))),
+          value => {
+            val navigator: UserAnswersNavigator = navigatorProvider(mode)
+            ContactPersonTelephonePage
+              .writeToUserAnswers(value)
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
+          }
+        )
     }
+
 }

@@ -84,7 +84,7 @@ class AuthorisationNumberControllerSpec extends SpecBase with AppWithDefaultMock
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, authorisationNumberRoute)
         .withFormUrlEncodedBody(("value", "testString"))
@@ -142,4 +142,5 @@ class AuthorisationNumberControllerSpec extends SpecBase with AppWithDefaultMock
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad(Some(mrn)).url
     }
   }
+
 }

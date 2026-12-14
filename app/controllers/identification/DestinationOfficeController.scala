@@ -33,46 +33,45 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DestinationOfficeController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: ArrivalNavigatorProvider,
-  actions: Actions,
-  formProvider: CustomsOfficeFormProvider,
-  service: CustomsOfficesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: DestinationOfficeView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: ArrivalNavigatorProvider,
+    actions: Actions,
+    formProvider: CustomsOfficeFormProvider,
+    service: CustomsOfficesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: DestinationOfficeView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(mrn).async {
-    implicit request =>
-      service.getCustomsOfficesOfArrival.map {
-        customsOfficeList =>
-          val form = formProvider("identification.destinationOffice", customsOfficeList)
-          val preparedForm = request.userAnswers.get(DestinationOfficePage) match {
-            case None        => form
-            case Some(value) => form.fill(value)
-          }
+  def onPageLoad(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(mrn).async { implicit request =>
+      service.getCustomsOfficesOfArrival.map { customsOfficeList =>
+        val form = formProvider("identification.destinationOffice", customsOfficeList)
+        val preparedForm = request.userAnswers.get(DestinationOfficePage) match {
+          case None        => form
+          case Some(value) => form.fill(value)
+        }
 
-          Ok(view(preparedForm, mrn, customsOfficeList.values, mode))
+        Ok(view(preparedForm, mrn, customsOfficeList.values, mode))
       }
-  }
+    }
 
-  def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(mrn).async {
-    implicit request =>
-      service.getCustomsOfficesOfArrival.flatMap {
-        customsOfficeList =>
-          val form = formProvider("identification.destinationOffice", customsOfficeList)
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, customsOfficeList.values, mode))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode)
-                DestinationOfficePage.writeToUserAnswers(value).writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+  def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(mrn).async { implicit request =>
+      service.getCustomsOfficesOfArrival.flatMap { customsOfficeList =>
+        val form = formProvider("identification.destinationOffice", customsOfficeList)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, customsOfficeList.values, mode))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode)
+              DestinationOfficePage.writeToUserAnswers(value).writeToSession(sessionRepository).navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

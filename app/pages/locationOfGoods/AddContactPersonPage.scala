@@ -39,4 +39,5 @@ case object AddContactPersonPage extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(ContactPersonSection)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

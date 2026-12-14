@@ -38,17 +38,17 @@ class CacheConnectorSpec extends ItSpecBase with WireMockServerHandler with Scal
 
   private lazy val json: String =
     s"""
-      |{
-      |    "_id" : "2e8ede47-dbfb-44ea-a1e3-6c57b1fe6fe2",
-      |    "mrn" : "$mrn",
-      |    "eoriNumber" : "GB1234567",
-      |    "data" : {},
-      |    "tasks" : {},
-      |    "createdAt" : "2022-09-05T15:58:44.188Z",
-      |    "lastUpdated" : "2022-09-07T10:33:23.472Z",
-      |    "submissionStatus" : "notSubmitted"
-      |}
-      |""".stripMargin
+       |{
+       |    "_id" : "2e8ede47-dbfb-44ea-a1e3-6c57b1fe6fe2",
+       |    "mrn" : "$mrn",
+       |    "eoriNumber" : "GB1234567",
+       |    "data" : {},
+       |    "tasks" : {},
+       |    "createdAt" : "2022-09-05T15:58:44.188Z",
+       |    "lastUpdated" : "2022-09-07T10:33:23.472Z",
+       |    "submissionStatus" : "notSubmitted"
+       |}
+       |""".stripMargin
 
   private lazy val userAnswers = Json.parse(json).as[UserAnswers]
 
@@ -158,7 +158,7 @@ class CacheConnectorSpec extends ItSpecBase with WireMockServerHandler with Scal
       lazy val url = s"/manage-transit-movements-arrival-cache/user-answers/${mrn.toString}/lock"
 
       "must return Unlocked when status is Ok" in {
-        server.stubFor(get(urlEqualTo(url)) `willReturn` aResponse().withStatus(OK))
+        server.stubFor(get(urlEqualTo(url)).`willReturn`(aResponse().withStatus(OK)))
 
         val result: LockCheck = await(connector.checkLock(userAnswers))
 
@@ -166,24 +166,21 @@ class CacheConnectorSpec extends ItSpecBase with WireMockServerHandler with Scal
       }
 
       "must return locked when status is locked" in {
-        server.stubFor(get(urlEqualTo(url)) `willReturn` aResponse().withStatus(LOCKED))
+        server.stubFor(get(urlEqualTo(url)).`willReturn`(aResponse().withStatus(LOCKED)))
 
         val result: LockCheck = await(connector.checkLock(userAnswers))
 
         result mustEqual LockCheck.Locked
       }
 
-      "return LockCheckFailure for other responses" in {
+      "return LockCheckFailure for other responses" in
+        forAll(Gen.choose(400: Int, 599: Int).retryUntil(_ != LOCKED)) { errorStatus =>
+          server.stubFor(get(urlEqualTo(url)).willReturn(aResponse().withStatus(errorStatus)))
 
-        forAll(Gen.choose(400: Int, 599: Int).retryUntil(_ != LOCKED)) {
-          errorStatus =>
-            server.stubFor(get(urlEqualTo(url)).willReturn(aResponse().withStatus(errorStatus)))
+          val result: LockCheck = await(connector.checkLock(userAnswers))
 
-            val result: LockCheck = await(connector.checkLock(userAnswers))
-
-            result mustEqual LockCheck.LockCheckFailure
+          result mustEqual LockCheck.LockCheckFailure
         }
-      }
     }
 
     "deleteLock" - {
@@ -191,7 +188,7 @@ class CacheConnectorSpec extends ItSpecBase with WireMockServerHandler with Scal
       lazy val url = s"/manage-transit-movements-arrival-cache/user-answers/${mrn.toString}/lock"
 
       "must return true when status is Ok" in {
-        server.stubFor(delete(urlEqualTo(url)) `willReturn` aResponse().withStatus(OK))
+        server.stubFor(delete(urlEqualTo(url)).`willReturn`(aResponse().withStatus(OK)))
 
         val result: Boolean = await(connector.deleteLock(userAnswers))
 
@@ -203,16 +200,15 @@ class CacheConnectorSpec extends ItSpecBase with WireMockServerHandler with Scal
         val errorResponses: Gen[Int] = Gen
           .chooseNum(400: Int, 599: Int)
 
-        forAll(errorResponses) {
-          error =>
-            server.stubFor(
-              delete(urlEqualTo(url))
-                .willReturn(aResponse().withStatus(error))
-            )
+        forAll(errorResponses) { error =>
+          server.stubFor(
+            delete(urlEqualTo(url))
+              .willReturn(aResponse().withStatus(error))
+          )
 
-            val result: Boolean = await(connector.deleteLock(userAnswers))
+          val result: Boolean = await(connector.deleteLock(userAnswers))
 
-            result mustEqual false
+          result mustEqual false
         }
       }
     }

@@ -30,10 +30,8 @@ class EoriNumberSpec extends SpecBase {
 
     "do not add prefix to eori if it has one" in {
       val generator: Gen[String] = RegexpGen.from("[A-Z]{2}[^\n\r]{1,}")
-      forAll(generator) {
-        validString =>
-          EoriNumber.prefixGBIfMissing(validString) mustEqual validString
-      }
+      forAll(generator)(validString => EoriNumber.prefixGBIfMissing(validString) mustEqual validString)
     }
   }
+
 }

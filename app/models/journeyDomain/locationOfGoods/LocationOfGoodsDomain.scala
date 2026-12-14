@@ -23,8 +23,8 @@ import pages.identification.IsSimplifiedProcedurePage
 import pages.locationOfGoods.TypeOfLocationPage
 
 case class LocationOfGoodsDomain(
-  typeOfLocation: Option[TypeOfLocation],
-  qualifierOfIdentificationDetails: QualifierOfIdentificationDomain
+    typeOfLocation: Option[TypeOfLocation],
+    qualifierOfIdentificationDetails: QualifierOfIdentificationDomain
 ) extends JourneyDomainModel
 
 object LocationOfGoodsDomain {

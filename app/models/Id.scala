@@ -30,8 +30,5 @@ object Id {
   implicit def reads: Reads[Id] =
     __.read[String].map(Id.apply)
 
-  implicit def writes: Writes[Id] = Writes {
-    id =>
-      JsString(id.uuid)
-  }
+  implicit def writes: Writes[Id] = Writes(id => JsString(id.uuid))
 }

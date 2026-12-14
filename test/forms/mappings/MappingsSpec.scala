@@ -164,9 +164,7 @@ class MappingsSpec extends SpecBase with Mappings with Generators {
     implicit val fooEnumerable: Enumerable[Foo] =
       Enumerable(
         Seq(Bar, Baz)
-          .map(
-            v => v.toString -> v
-          )*
+          .map(v => v.toString -> v)*
       )
 
     val testForm = Form(
@@ -202,52 +200,38 @@ class MappingsSpec extends SpecBase with Mappings with Generators {
 
     val testForm = testFormBuilder
 
-    "must bind valid MRNs" in {
-
-      forAll(arbitrary[MovementReferenceNumber](arbitraryMovementReferenceNumber)) {
-        mrn =>
-          val result = testForm.bind(Map("value" -> mrn.toString))
-          result.get mustEqual mrn
+    "must bind valid MRNs" in
+      forAll(arbitrary[MovementReferenceNumber](arbitraryMovementReferenceNumber)) { mrn =>
+        val result = testForm.bind(Map("value" -> mrn.toString))
+        result.get mustEqual mrn
       }
-    }
 
     "must not bind invalid MRNs" - {
 
-      "must not bind when value is longer than max length" in {
-
-        forAll(stringsLongerThan(MovementReferenceNumber.Constants.length)) {
-          invalidMrn =>
-            val result = testForm.bind(Map("value" -> invalidMrn))
-            result.errors must contain(FormError("value", "error.length"))
+      "must not bind when value is longer than max length" in
+        forAll(stringsLongerThan(MovementReferenceNumber.Constants.length)) { invalidMrn =>
+          val result = testForm.bind(Map("value" -> invalidMrn))
+          result.errors must contain(FormError("value", "error.length"))
         }
-      }
 
-      "must not bind when value is shorter than max length" in {
-
-        forAll(stringsWithMaxLength(MovementReferenceNumber.Constants.length - 1)) {
-          invalidMrn =>
-            val result = testForm.bind(Map("value" -> invalidMrn))
-            result.errors must contain(FormError("value", "error.length"))
+      "must not bind when value is shorter than max length" in
+        forAll(stringsWithMaxLength(MovementReferenceNumber.Constants.length - 1)) { invalidMrn =>
+          val result = testForm.bind(Map("value" -> invalidMrn))
+          result.errors must contain(FormError("value", "error.length"))
         }
-      }
 
-      "must not bind when value contains an invalid character" in {
-        forAll(stringsWithLength(MovementReferenceNumber.Constants.length - 1)) {
-          value =>
-            val valueStartingWithUnderscore = s"_$value"
-            val result                      = testForm.bind(Map("value" -> valueStartingWithUnderscore))
-            result.errors must contain(FormError("value", "error.invalid.invalidCharacter"))
+      "must not bind when value contains an invalid character" in
+        forAll(stringsWithLength(MovementReferenceNumber.Constants.length - 1)) { value =>
+          val valueStartingWithUnderscore = s"_$value"
+          val result                      = testForm.bind(Map("value" -> valueStartingWithUnderscore))
+          result.errors must contain(FormError("value", "error.invalid.invalidCharacter"))
         }
-      }
 
-      "must not bind when value is not a valid MRN" in {
-
-        forAll(alphaStringWithLength(MovementReferenceNumber.Constants.length)) {
-          invalidMrn =>
-            val result = testForm.bind(Map("value" -> invalidMrn))
-            result.errors must contain(FormError("value", "error.invalidMRN"))
+      "must not bind when value is not a valid MRN" in
+        forAll(alphaStringWithLength(MovementReferenceNumber.Constants.length)) { invalidMrn =>
+          val result = testForm.bind(Map("value" -> invalidMrn))
+          result.errors must contain(FormError("value", "error.invalidMRN"))
         }
-      }
     }
 
   }
@@ -258,53 +242,38 @@ class MappingsSpec extends SpecBase with Mappings with Generators {
       "value" -> mrnUnsafe("error.required", "error.length", "error.invalid.invalidCharacter", "error.invalidMRN")
     )
 
-    "must bind valid MRNs" in {
-
-      forAll(arbitrary[MovementReferenceNumber](arbitraryMovementReferenceNumber)) {
-        mrn =>
-          val result = testForm.bind(Map("value" -> mrn.toString))
-          result.get mustEqual mrn
+    "must bind valid MRNs" in
+      forAll(arbitrary[MovementReferenceNumber](arbitraryMovementReferenceNumber)) { mrn =>
+        val result = testForm.bind(Map("value" -> mrn.toString))
+        result.get mustEqual mrn
       }
-
-    }
 
     "must not bind invalid MRNs" - {
 
-      "must not bind when value is longer than max length" in {
-
-        forAll(stringsLongerThan(MovementReferenceNumber.Constants.length)) {
-          invalidMrn =>
-            val result = testForm.bind(Map("value" -> invalidMrn))
-            result.errors must contain(FormError("value", "error.length"))
+      "must not bind when value is longer than max length" in
+        forAll(stringsLongerThan(MovementReferenceNumber.Constants.length)) { invalidMrn =>
+          val result = testForm.bind(Map("value" -> invalidMrn))
+          result.errors must contain(FormError("value", "error.length"))
         }
-      }
 
-      "must not bind when value is shorter than max length" in {
-
-        forAll(stringsWithMaxLength(MovementReferenceNumber.Constants.length - 1)) {
-          invalidMrn =>
-            val result = testForm.bind(Map("value" -> invalidMrn))
-            result.errors must contain(FormError("value", "error.length"))
+      "must not bind when value is shorter than max length" in
+        forAll(stringsWithMaxLength(MovementReferenceNumber.Constants.length - 1)) { invalidMrn =>
+          val result = testForm.bind(Map("value" -> invalidMrn))
+          result.errors must contain(FormError("value", "error.length"))
         }
-      }
 
-      "must not bind when value contains an invalid character" in {
-        forAll(stringsWithLength(MovementReferenceNumber.Constants.length - 1)) {
-          value =>
-            val valueStartingWithUnderscore = s"_$value"
-            val result                      = testForm.bind(Map("value" -> valueStartingWithUnderscore))
-            result.errors must contain(FormError("value", "error.invalid.invalidCharacter"))
+      "must not bind when value contains an invalid character" in
+        forAll(stringsWithLength(MovementReferenceNumber.Constants.length - 1)) { value =>
+          val valueStartingWithUnderscore = s"_$value"
+          val result                      = testForm.bind(Map("value" -> valueStartingWithUnderscore))
+          result.errors must contain(FormError("value", "error.invalid.invalidCharacter"))
         }
-      }
 
-      "must not bind when value is not a valid MRN" in {
-
-        forAll(alphaStringWithLength(MovementReferenceNumber.Constants.length)) {
-          invalidMrn =>
-            val result = testForm.bind(Map("value" -> invalidMrn))
-            result.errors must contain(FormError("value", "error.invalidMRN"))
+      "must not bind when value is not a valid MRN" in
+        forAll(alphaStringWithLength(MovementReferenceNumber.Constants.length)) { invalidMrn =>
+          val result = testForm.bind(Map("value" -> invalidMrn))
+          result.errors must contain(FormError("value", "error.invalidMRN"))
         }
-      }
     }
 
   }
@@ -346,4 +315,5 @@ class MappingsSpec extends SpecBase with Mappings with Generators {
       result.apply("value").value.value mustEqual "foo"
     }
   }
+
 }

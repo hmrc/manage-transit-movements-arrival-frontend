@@ -72,4 +72,5 @@ class ContactPersonDomainSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

@@ -44,4 +44,5 @@ class ArrivalIdSpec extends SpecBase {
       Json.toJson(arrivalId).validate[ArrivalId].asOpt.value mustEqual arrivalId
     }
   }
+
 }

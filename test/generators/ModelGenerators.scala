@@ -123,17 +123,20 @@ trait ModelGenerators {
       } yield CustomsOffice(id, name, phoneNumber, countryId)
     }
 
-  implicit def arbitrarySelectableList[T <: Selectable](implicit arbitrary: Arbitrary[T]): Arbitrary[SelectableList[T]] = Arbitrary {
+  implicit def arbitrarySelectableList[T <: Selectable](
+      implicit arbitrary: Arbitrary[T]
+  ): Arbitrary[SelectableList[T]] = Arbitrary {
     for {
       values <- listWithMaxLength[T]()
     } yield SelectableList(values.distinctBy(_.value))
   }
 
-  implicit def arbitraryRadioableList[T <: Radioable[T]](implicit arbitrary: Arbitrary[T]): Arbitrary[Seq[T]] = Arbitrary {
-    for {
-      values <- listWithMaxLength[T]()
-    } yield values.distinctBy(_.code)
-  }
+  implicit def arbitraryRadioableList[T <: Radioable[T]](implicit arbitrary: Arbitrary[T]): Arbitrary[Seq[T]] =
+    Arbitrary {
+      for {
+        values <- listWithMaxLength[T]()
+      } yield values.distinctBy(_.code)
+    }
 
   implicit lazy val arbitraryEoriNumber: Arbitrary[EoriNumber] =
     Arbitrary {
@@ -146,9 +149,7 @@ trait ModelGenerators {
     Arbitrary {
       Gen
         .pick(2, 'A' to 'Z')
-        .map(
-          code => CountryCode(code.mkString)
-        )
+        .map(code => CountryCode(code.mkString))
     }
 
   implicit lazy val arbitraryCountry: Arbitrary[Country] =
@@ -182,4 +183,5 @@ trait ModelGenerators {
     Arbitrary {
       Gen.oneOf(Locked, Unlocked, LockCheckFailure)
     }
+
 }

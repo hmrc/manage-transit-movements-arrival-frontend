@@ -25,8 +25,9 @@ import play.api.mvc.{ActionRefiner, Result}
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class DataRequiredAction(mrn: MovementReferenceNumber, ignoreSubmissionStatus: Boolean)(implicit val executionContext: ExecutionContext)
-    extends ActionRefiner[OptionalDataRequest, DataRequest] {
+class DataRequiredAction(mrn: MovementReferenceNumber, ignoreSubmissionStatus: Boolean)(
+    implicit val executionContext: ExecutionContext
+) extends ActionRefiner[OptionalDataRequest, DataRequest] {
 
   override protected def refine[A](request: OptionalDataRequest[A]): Future[Either[Result, DataRequest[A]]] =
     request.userAnswers match {
@@ -35,14 +36,25 @@ class DataRequiredAction(mrn: MovementReferenceNumber, ignoreSubmissionStatus: B
       case _ =>
         Future.successful(Left(Redirect(routes.SessionExpiredController.onPageLoad(Some(mrn)))))
     }
+
 }
 
 trait DataRequiredActionProvider {
-  def apply(mrn: MovementReferenceNumber, ignoreSubmissionStatus: Boolean): ActionRefiner[OptionalDataRequest, DataRequest]
+
+  def apply(
+      mrn: MovementReferenceNumber,
+      ignoreSubmissionStatus: Boolean
+  ): ActionRefiner[OptionalDataRequest, DataRequest]
+
 }
 
-class DataRequiredActionImpl @Inject() (implicit val executionContext: ExecutionContext) extends DataRequiredActionProvider {
+class DataRequiredActionImpl @Inject() (implicit val executionContext: ExecutionContext)
+    extends DataRequiredActionProvider {
 
-  override def apply(mrn: MovementReferenceNumber, ignoreSubmissionStatus: Boolean): ActionRefiner[OptionalDataRequest, DataRequest] =
+  override def apply(
+      mrn: MovementReferenceNumber,
+      ignoreSubmissionStatus: Boolean
+  ): ActionRefiner[OptionalDataRequest, DataRequest] =
     new DataRequiredAction(mrn, ignoreSubmissionStatus)
+
 }

@@ -31,166 +31,149 @@ class IdentificationAnswersHelperSpec extends SpecBase with AppWithDefaultMockFi
   "IdentificationAnswersHelper" - {
 
     "movementReferenceNumber" - {
-      "must return row" in {
-        forAll(arbitrary[MovementReferenceNumber], arbitrary[Mode]) {
-          (mrn, mode) =>
-            val answers = emptyUserAnswers.copy(mrn = mrn)
+      "must return row" in
+        forAll(arbitrary[MovementReferenceNumber], arbitrary[Mode]) { (mrn, mode) =>
+          val answers = emptyUserAnswers.copy(mrn = mrn)
 
-            val helper = IdentificationAnswersHelper(answers, mode)
-            val result = helper.movementReferenceNumber
+          val helper = IdentificationAnswersHelper(answers, mode)
+          val result = helper.movementReferenceNumber
 
-            result.key.value mustEqual "Movement Reference Number (MRN)"
-            result.value.value mustEqual mrn.toString
-            val actions = result.actions.get.items
-            actions.size mustEqual 1
-            val action = actions.head
-            action.content.value mustEqual "Change"
-            action.href mustEqual routes.MovementReferenceNumberController.onPageReload(mrn).url
-            action.visuallyHiddenText.get mustEqual "Movement Reference Number (MRN)"
+          result.key.value mustEqual "Movement Reference Number (MRN)"
+          result.value.value mustEqual mrn.toString
+          val actions = result.actions.get.items
+          actions.size mustEqual 1
+          val action = actions.head
+          action.content.value mustEqual "Change"
+          action.href mustEqual routes.MovementReferenceNumberController.onPageReload(mrn).url
+          action.visuallyHiddenText.get mustEqual "Movement Reference Number (MRN)"
         }
-      }
     }
 
     "destinationOffice" - {
       "must return None" - {
-        "when DestinationOfficePage undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = IdentificationAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.destinationOffice
-              result must not be defined
+        "when DestinationOfficePage undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = IdentificationAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.destinationOffice
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when DestinationOfficePage defined" in {
-          forAll(arbitrary[CustomsOffice], arbitrary[Mode]) {
-            (customsOffice, mode) =>
-              val answers = emptyUserAnswers.setValue(DestinationOfficePage, customsOffice)
+        "when DestinationOfficePage defined" in
+          forAll(arbitrary[CustomsOffice], arbitrary[Mode]) { (customsOffice, mode) =>
+            val answers = emptyUserAnswers.setValue(DestinationOfficePage, customsOffice)
 
-              val helper = IdentificationAnswersHelper(answers, mode)
-              val result = helper.destinationOffice.get
+            val helper = IdentificationAnswersHelper(answers, mode)
+            val result = helper.destinationOffice.get
 
-              result.key.value mustEqual "Office of destination"
-              result.value.value mustEqual customsOffice.toString
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual routes.DestinationOfficeController.onPageLoad(answers.mrn, mode).url
-              action.visuallyHiddenText.get mustEqual "office of destination"
-              action.id mustEqual "change-destination-office"
+            result.key.value mustEqual "Office of destination"
+            result.value.value mustEqual customsOffice.toString
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual routes.DestinationOfficeController.onPageLoad(answers.mrn, mode).url
+            action.visuallyHiddenText.get mustEqual "office of destination"
+            action.id mustEqual "change-destination-office"
           }
-        }
       }
     }
 
     "identificationNumber" - {
       "must return None" - {
-        "when IdentificationNumberPage undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = IdentificationAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.identificationNumber
-              result must not be defined
+        "when IdentificationNumberPage undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = IdentificationAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.identificationNumber
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when IdentificationNumberPage defined" in {
-          forAll(Gen.alphaNumStr, arbitrary[Mode]) {
-            (identificationNumber, mode) =>
-              val answers = emptyUserAnswers.setValue(IdentificationNumberPage, identificationNumber)
+        "when IdentificationNumberPage defined" in
+          forAll(Gen.alphaNumStr, arbitrary[Mode]) { (identificationNumber, mode) =>
+            val answers = emptyUserAnswers.setValue(IdentificationNumberPage, identificationNumber)
 
-              val helper = IdentificationAnswersHelper(answers, mode)
-              val result = helper.identificationNumber.get
+            val helper = IdentificationAnswersHelper(answers, mode)
+            val result = helper.identificationNumber.get
 
-              result.key.value mustEqual "Consignee EORI number or Trader Identification Number (TIN)"
-              result.value.value mustEqual identificationNumber
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual routes.IdentificationNumberController.onPageLoad(answers.mrn, mode).url
-              action.visuallyHiddenText.get mustEqual "consignee EORI number or Trader Identification Number (TIN)"
-              action.id mustEqual "change-identification-number"
+            result.key.value mustEqual "Consignee EORI number or Trader Identification Number (TIN)"
+            result.value.value mustEqual identificationNumber
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual routes.IdentificationNumberController.onPageLoad(answers.mrn, mode).url
+            action.visuallyHiddenText.get mustEqual "consignee EORI number or Trader Identification Number (TIN)"
+            action.id mustEqual "change-identification-number"
           }
-        }
       }
     }
 
     "isSimplified" - {
       "must return None" - {
-        "when IsSimplifiedProcedurePage undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = IdentificationAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.isSimplified
-              result must not be defined
+        "when IsSimplifiedProcedurePage undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = IdentificationAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.isSimplified
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when IsSimplifiedProcedurePage defined" in {
-          forAll(arbitrary[ProcedureType], arbitrary[Mode]) {
-            (procedureType, mode) =>
-              val answers = emptyUserAnswers.setValue(IsSimplifiedProcedurePage, procedureType)
+        "when IsSimplifiedProcedurePage defined" in
+          forAll(arbitrary[ProcedureType], arbitrary[Mode]) { (procedureType, mode) =>
+            val answers = emptyUserAnswers.setValue(IsSimplifiedProcedurePage, procedureType)
 
-              val helper = IdentificationAnswersHelper(answers, mode)
-              val result = helper.isSimplified.get
+            val helper = IdentificationAnswersHelper(answers, mode)
+            val result = helper.isSimplified.get
 
-              result.key.value mustEqual "Procedure type"
-              val key = s"identification.isSimplifiedProcedure.$procedureType"
-              messages.isDefinedAt(key) mustEqual true
-              result.value.value mustEqual messages(s"$key")
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual routes.IsSimplifiedProcedureController.onPageLoad(answers.mrn, mode).url
-              action.visuallyHiddenText.get mustEqual "procedure type"
-              action.id mustEqual "change-is-simplified-procedure"
+            result.key.value mustEqual "Procedure type"
+            val key = s"identification.isSimplifiedProcedure.$procedureType"
+            messages.isDefinedAt(key) mustEqual true
+            result.value.value mustEqual messages(s"$key")
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual routes.IsSimplifiedProcedureController.onPageLoad(answers.mrn, mode).url
+            action.visuallyHiddenText.get mustEqual "procedure type"
+            action.id mustEqual "change-is-simplified-procedure"
           }
-        }
       }
     }
 
     "authorisationReferenceNumber" - {
       "must return None" - {
-        "when AuthorisationReferenceNumberPage undefined" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val helper = IdentificationAnswersHelper(emptyUserAnswers, mode)
-              val result = helper.authorisationReferenceNumber
-              result must not be defined
+        "when AuthorisationReferenceNumberPage undefined" in
+          forAll(arbitrary[Mode]) { mode =>
+            val helper = IdentificationAnswersHelper(emptyUserAnswers, mode)
+            val result = helper.authorisationReferenceNumber
+            result must not be defined
           }
-        }
       }
 
       "must return Some(Row)" - {
-        "when AuthorisationReferenceNumberPage defined" in {
-          forAll(arbitrary[Mode], Gen.alphaNumStr) {
-            (mode, ref) =>
-              val answers = emptyUserAnswers.setValue(AuthorisationReferenceNumberPage, ref)
+        "when AuthorisationReferenceNumberPage defined" in
+          forAll(arbitrary[Mode], Gen.alphaNumStr) { (mode, ref) =>
+            val answers = emptyUserAnswers.setValue(AuthorisationReferenceNumberPage, ref)
 
-              val helper = IdentificationAnswersHelper(answers, mode)
-              val result = helper.authorisationReferenceNumber.get
+            val helper = IdentificationAnswersHelper(answers, mode)
+            val result = helper.authorisationReferenceNumber.get
 
-              result.key.value mustEqual "Authorisation reference number"
-              result.value.value mustEqual ref
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual routes.AuthorisationReferenceNumberController.onPageLoad(answers.mrn, mode).url
-              action.visuallyHiddenText.get mustEqual "authorisation reference number"
-              action.id mustEqual "change-authorisation-reference-number"
+            result.key.value mustEqual "Authorisation reference number"
+            result.value.value mustEqual ref
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual routes.AuthorisationReferenceNumberController.onPageLoad(answers.mrn, mode).url
+            action.visuallyHiddenText.get mustEqual "authorisation reference number"
+            action.id mustEqual "change-authorisation-reference-number"
           }
-        }
       }
     }
   }
+
 }

@@ -38,16 +38,20 @@ class TelephoneNumberFormProviderSpec extends StringFieldBehaviours {
     "with form name" - {
       val form = new TelephoneNumberFormProvider()(prefix, name)
 
-      behave like fieldThatBindsValidData(
-        form,
-        fieldName,
-        stringsWithMaxLength(maxTelephoneNumberLength, Gen.numChar)
+      behave.like(
+        fieldThatBindsValidData(
+          form,
+          fieldName,
+          stringsWithMaxLength(maxTelephoneNumberLength, Gen.numChar)
+        )
       )
 
-      behave like mandatoryField(
-        form,
-        fieldName,
-        requiredError = FormError(fieldName, requiredKey, Seq(name))
+      behave.like(
+        mandatoryField(
+          form,
+          fieldName,
+          requiredError = FormError(fieldName, requiredKey, Seq(name))
+        )
       )
 
       s"must not bind strings longer than $maxTelephoneNumberLength characters" in {
@@ -78,10 +82,9 @@ class TelephoneNumberFormProviderSpec extends StringFieldBehaviours {
 
         val expectedError = FormError("value", invalidCharacterKey, Seq(name))
 
-        forAll(invalidCharacters) {
-          invalidCharacter =>
-            val result: Field = form.bind(Map(fieldName -> invalidCharacter)).apply(fieldName)
-            result.errors must contain(expectedError)
+        forAll(invalidCharacters) { invalidCharacter =>
+          val result: Field = form.bind(Map(fieldName -> invalidCharacter)).apply(fieldName)
+          result.errors must contain(expectedError)
         }
       }
 
@@ -97,16 +100,20 @@ class TelephoneNumberFormProviderSpec extends StringFieldBehaviours {
     "without form name" - {
       val form = new TelephoneNumberFormProvider()(prefix)
 
-      behave like fieldThatBindsValidData(
-        form,
-        fieldName,
-        stringsWithMaxLength(maxTelephoneNumberLength, Gen.numChar)
+      behave.like(
+        fieldThatBindsValidData(
+          form,
+          fieldName,
+          stringsWithMaxLength(maxTelephoneNumberLength, Gen.numChar)
+        )
       )
 
-      behave like mandatoryField(
-        form,
-        fieldName,
-        requiredError = FormError(fieldName, requiredKey)
+      behave.like(
+        mandatoryField(
+          form,
+          fieldName,
+          requiredError = FormError(fieldName, requiredKey)
+        )
       )
 
       s"must not bind strings longer than $maxTelephoneNumberLength characters" in {
@@ -137,10 +144,9 @@ class TelephoneNumberFormProviderSpec extends StringFieldBehaviours {
 
         val expectedError = FormError("value", invalidCharacterKey)
 
-        forAll(invalidCharacters) {
-          invalidCharacter =>
-            val result: Field = form.bind(Map(fieldName -> invalidCharacter)).apply(fieldName)
-            result.errors must contain(expectedError)
+        forAll(invalidCharacters) { invalidCharacter =>
+          val result: Field = form.bind(Map(fieldName -> invalidCharacter)).apply(fieldName)
+          result.errors must contain(expectedError)
         }
       }
 
@@ -153,4 +159,5 @@ class TelephoneNumberFormProviderSpec extends StringFieldBehaviours {
       }
     }
   }
+
 }

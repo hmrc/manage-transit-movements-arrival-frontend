@@ -25,7 +25,7 @@ sealed trait ProcedureType extends Radioable[ProcedureType] {
 
 object ProcedureType extends EnumerableType[ProcedureType] {
 
-  case object Normal extends WithName("normal") with ProcedureType
+  case object Normal     extends WithName("normal") with ProcedureType
   case object Simplified extends WithName("simplified") with ProcedureType
 
   val messageKeyPrefix: String = "identification.isSimplifiedProcedure"
@@ -34,4 +34,5 @@ object ProcedureType extends EnumerableType[ProcedureType] {
     Normal,
     Simplified
   )
+
 }

@@ -48,9 +48,11 @@ object QualifierOfIdentificationDomain {
           }
         }
     }
+
 }
 
-case class AddressDomain(country: Country, address: DynamicAddress, contactPerson: Option[ContactPersonDomain]) extends QualifierOfIdentificationDomain
+case class AddressDomain(country: Country, address: DynamicAddress, contactPerson: Option[ContactPersonDomain])
+    extends QualifierOfIdentificationDomain
 
 object AddressDomain {
 
@@ -60,9 +62,11 @@ object AddressDomain {
       AddressPage.reader,
       AddContactPersonPage.filterOptionalDependent(identity)(ContactPersonDomain.userAnswersReader)
     ).map(AddressDomain.apply)
+
 }
 
-case class EoriNumberDomain(eoriNumber: String, contactPerson: Option[ContactPersonDomain]) extends QualifierOfIdentificationDomain
+case class EoriNumberDomain(eoriNumber: String, contactPerson: Option[ContactPersonDomain])
+    extends QualifierOfIdentificationDomain
 
 object EoriNumberDomain {
 
@@ -71,9 +75,11 @@ object EoriNumberDomain {
       IdentificationNumberPage.reader,
       AddContactPersonPage.filterOptionalDependent(identity)(ContactPersonDomain.userAnswersReader)
     ).map(EoriNumberDomain.apply)
+
 }
 
-case class AuthorisationNumberDomain(authorisationNumber: String, contactPerson: Option[ContactPersonDomain]) extends QualifierOfIdentificationDomain
+case class AuthorisationNumberDomain(authorisationNumber: String, contactPerson: Option[ContactPersonDomain])
+    extends QualifierOfIdentificationDomain
 
 object AuthorisationNumberDomain {
 
@@ -82,9 +88,11 @@ object AuthorisationNumberDomain {
       AuthorisationNumberPage.reader,
       AddContactPersonPage.filterOptionalDependent(identity)(ContactPersonDomain.userAnswersReader)
     ).map(AuthorisationNumberDomain.apply)
+
 }
 
-case class CoordinatesDomain(coordinates: Coordinates, contactPerson: Option[ContactPersonDomain]) extends QualifierOfIdentificationDomain
+case class CoordinatesDomain(coordinates: Coordinates, contactPerson: Option[ContactPersonDomain])
+    extends QualifierOfIdentificationDomain
 
 object CoordinatesDomain {
 
@@ -93,6 +101,7 @@ object CoordinatesDomain {
       CoordinatesPage.reader,
       AddContactPersonPage.filterOptionalDependent(identity)(ContactPersonDomain.userAnswersReader)
     ).map(CoordinatesDomain.apply)
+
 }
 
 case class CustomsOfficeDomain(customsOffice: CustomsOffice) extends QualifierOfIdentificationDomain {
@@ -103,9 +112,11 @@ object CustomsOfficeDomain {
 
   implicit val userAnswersReader: Read[QualifierOfIdentificationDomain] =
     CustomsOfficePage.reader.map(CustomsOfficeDomain(_))
+
 }
 
-case class UnlocodeDomain(code: String, contactPerson: Option[ContactPersonDomain]) extends QualifierOfIdentificationDomain
+case class UnlocodeDomain(code: String, contactPerson: Option[ContactPersonDomain])
+    extends QualifierOfIdentificationDomain
 
 object UnlocodeDomain {
 
@@ -114,4 +125,5 @@ object UnlocodeDomain {
       UnlocodePage.reader,
       AddContactPersonPage.filterOptionalDependent(identity)(ContactPersonDomain.userAnswersReader)
     ).map(UnlocodeDomain.apply)
+
 }

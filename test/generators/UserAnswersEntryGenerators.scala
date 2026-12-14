@@ -28,8 +28,7 @@ trait UserAnswersEntryGenerators {
   self: Generators =>
 
   def generateAnswer: PartialFunction[Gettable[?], Gen[JsValue]] =
-    generateIdentificationAnswer orElse
-      generateLocationOfGoodsAnswer
+    generateIdentificationAnswer.orElse(generateLocationOfGoodsAnswer)
 
   private def generateIdentificationAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.identification.*
@@ -50,9 +49,7 @@ trait UserAnswersEntryGenerators {
         case AddContactPersonPage          => arbitrary[Boolean].map(JsBoolean)
       }
 
-      log orElse
-        generateLocationOfGoodsIdentifierAnswer orElse
-        generateLocationOfGoodsContactAnswer
+      log.orElse(generateLocationOfGoodsIdentifierAnswer).orElse(generateLocationOfGoodsContactAnswer)
     }
   }
 
@@ -76,4 +73,5 @@ trait UserAnswersEntryGenerators {
       case ContactPersonTelephonePage => Gen.alphaNumStr.map(JsString.apply)
     }
   }
+
 }

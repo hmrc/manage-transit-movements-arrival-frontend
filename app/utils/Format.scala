@@ -26,4 +26,5 @@ object Format {
   implicit class RichLocalDate(localDate: LocalDate) {
     def formatAsString: String = localDate.format(DateTimeFormatter.ofPattern("d MMMM yyyy"))
   }
+
 }

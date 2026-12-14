@@ -42,13 +42,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(IsSimplifiedProcedurePage, ProcedureType.Simplified)
               .setValue(AddContactPersonPage, false)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 2
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 2
+              section.addAnotherLink must not be defined
             }
           }
         }
@@ -59,13 +58,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(IsSimplifiedProcedurePage, ProcedureType.Simplified)
               .setValue(AddContactPersonPage, true)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 4
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 4
+              section.addAnotherLink must not be defined
             }
           }
         }
@@ -81,13 +79,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
             .setValue(IsSimplifiedProcedurePage, ProcedureType.Normal)
             .setValue(QualifierOfIdentificationPage, qualifierOfIdentificationGen(CustomsOfficeCode).sample.value)
 
-          forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-            (mode, answers) =>
-              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+          forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+            val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-              section.sectionTitle.get mustEqual sectionTitle
-              section.rows.size mustEqual 3
-              section.addAnotherLink must not be defined
+            section.sectionTitle.get mustEqual sectionTitle
+            section.rows.size mustEqual 3
+            section.addAnotherLink must not be defined
           }
         }
       }
@@ -102,13 +99,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(QualifierOfIdentificationPage, qualifier)
               .setValue(AddContactPersonPage, false)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 4
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 4
+              section.addAnotherLink must not be defined
             }
           }
         }
@@ -120,13 +116,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(QualifierOfIdentificationPage, qualifier)
               .setValue(AddContactPersonPage, true)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 6
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 6
+              section.addAnotherLink must not be defined
             }
           }
         }
@@ -142,13 +137,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(QualifierOfIdentificationPage, qualifier)
               .setValue(AddContactPersonPage, false)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 4
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 4
+              section.addAnotherLink must not be defined
             }
           }
         }
@@ -160,13 +154,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(QualifierOfIdentificationPage, qualifier)
               .setValue(AddContactPersonPage, true)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 6
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 6
+              section.addAnotherLink must not be defined
             }
           }
         }
@@ -182,13 +175,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(QualifierOfIdentificationPage, qualifier)
               .setValue(AddContactPersonPage, false)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 4
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 4
+              section.addAnotherLink must not be defined
             }
           }
         }
@@ -200,13 +192,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(QualifierOfIdentificationPage, qualifier)
               .setValue(AddContactPersonPage, true)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 6
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 6
+              section.addAnotherLink must not be defined
             }
           }
         }
@@ -222,13 +213,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(QualifierOfIdentificationPage, qualifier)
               .setValue(AddContactPersonPage, false)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 4
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 4
+              section.addAnotherLink must not be defined
             }
           }
         }
@@ -240,13 +230,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(QualifierOfIdentificationPage, qualifier)
               .setValue(AddContactPersonPage, true)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 6
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 6
+              section.addAnotherLink must not be defined
             }
           }
         }
@@ -262,13 +251,12 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(QualifierOfIdentificationPage, qualifier)
               .setValue(AddContactPersonPage, false)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 5
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 5
+              section.addAnotherLink must not be defined
             }
           }
         }
@@ -280,17 +268,17 @@ class LocationOfGoodsAnswersViewModelSpec extends SpecBase with AppWithDefaultMo
               .setValue(QualifierOfIdentificationPage, qualifier)
               .setValue(AddContactPersonPage, true)
 
-            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) {
-              (mode, answers) =>
-                val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
+            forAll(arbitrary[Mode], arbitraryLocationOfGoodsAnswers(initialAnswers)) { (mode, answers) =>
+              val section = new LocationOfGoodsAnswersViewModelProvider().apply(answers, mode).section
 
-                section.sectionTitle.get mustEqual sectionTitle
-                section.rows.size mustEqual 7
-                section.addAnotherLink must not be defined
+              section.sectionTitle.get mustEqual sectionTitle
+              section.rows.size mustEqual 7
+              section.addAnotherLink must not be defined
             }
           }
         }
       }
     }
   }
+
 }

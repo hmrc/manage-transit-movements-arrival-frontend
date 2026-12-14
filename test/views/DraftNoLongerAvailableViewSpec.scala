@@ -29,22 +29,26 @@ class DraftNoLongerAvailableViewSpec extends ViewBehaviours {
 
   override val prefix: String = "draftNoLongerAvailable"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "You cannot access any arrival notifications you started before the NCTS 5 update on 21 January."
+  behave.like(
+    pageWithContent(
+      "p",
+      "You cannot access any arrival notifications you started before the NCTS 5 update on 21 January."
+    )
   )
 
-  behave like pageWithLink(
-    "make-new-arrival",
-    "Make a new arrival notification",
-    "/manage-transit-movements/arrivals"
+  behave.like(
+    pageWithLink(
+      "make-new-arrival",
+      "Make a new arrival notification",
+      "/manage-transit-movements/arrivals"
+    )
   )
 
-  behave like pageWithSubmitButton("View arrival notifications")
+  behave.like(pageWithSubmitButton("View arrival notifications"))
 }

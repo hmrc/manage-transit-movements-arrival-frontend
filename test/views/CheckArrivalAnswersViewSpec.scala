@@ -31,18 +31,18 @@ class CheckArrivalAnswersViewSpec extends CheckYourAnswersViewBehaviours {
   override def viewWithSections(sections: Seq[Section]): HtmlFormat.Appendable =
     injector.instanceOf[CheckArrivalsAnswersView].apply(mrn, sections)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Arrivals")
+  behave.like(pageWithSectionCaption("Arrivals"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCheckYourAnswers()
+  behave.like(pageWithCheckYourAnswers())
 
-  behave like pageWithFormAction(routes.CheckArrivalsAnswersController.onSubmit(mrn).url)
+  behave.like(pageWithFormAction(routes.CheckArrivalsAnswersController.onSubmit(mrn).url))
 
-  behave like pageWithSubmitButton("Confirm and send")
+  behave.like(pageWithSubmitButton("Confirm and send"))
 
 }

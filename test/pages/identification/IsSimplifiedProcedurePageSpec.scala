@@ -20,7 +20,12 @@ import models.identification.ProcedureType
 import models.reference.{QualifierOfIdentification, TypeOfLocation}
 import org.scalacheck.Arbitrary.arbitrary
 import pages.behaviours.PageBehaviours
-import pages.locationOfGoods.{AddContactPersonPage, AuthorisationNumberPage, QualifierOfIdentificationPage, TypeOfLocationPage}
+import pages.locationOfGoods.{
+  AddContactPersonPage,
+  AuthorisationNumberPage,
+  QualifierOfIdentificationPage,
+  TypeOfLocationPage
+}
 
 class IsSimplifiedProcedurePageSpec extends PageBehaviours {
 
@@ -34,27 +39,25 @@ class IsSimplifiedProcedurePageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when normal procedure type selected" - {
-        "must clean up IdentificationAuthorisationSection and QualifierOfIdentification section" in {
-          forAll(arbitrary[String]) {
-            refNo =>
-              val preChange = emptyUserAnswers
-                .setValue(IsSimplifiedProcedurePage, ProcedureType.Simplified)
-                .setValue(AuthorisationReferenceNumberPage, refNo)
-                .setValue(AuthorisationNumberPage, refNo)
-                .setValue(AddContactPersonPage, true)
+        "must clean up IdentificationAuthorisationSection and QualifierOfIdentification section" in
+          forAll(arbitrary[String]) { refNo =>
+            val preChange = emptyUserAnswers
+              .setValue(IsSimplifiedProcedurePage, ProcedureType.Simplified)
+              .setValue(AuthorisationReferenceNumberPage, refNo)
+              .setValue(AuthorisationNumberPage, refNo)
+              .setValue(AddContactPersonPage, true)
 
-              val postChange = preChange.setValue(IsSimplifiedProcedurePage, ProcedureType.Normal)
+            val postChange = preChange.setValue(IsSimplifiedProcedurePage, ProcedureType.Normal)
 
-              postChange.get(AuthorisationReferenceNumberPage) mustNot be(defined)
-              postChange.get(AuthorisationNumberPage) mustNot be(defined)
-              postChange.get(AddContactPersonPage) mustBe defined
+            postChange.get(AuthorisationReferenceNumberPage) mustNot be(defined)
+            postChange.get(AuthorisationNumberPage) mustNot be(defined)
+            postChange.get(AddContactPersonPage) mustBe defined
 
           }
-        }
       }
 
       "when simplified procedure type selected" - {
-        "must remove QualifierOfIdentification section" in {
+        "must remove QualifierOfIdentification section" in
           forAll(arbitrary[String], arbitrary[TypeOfLocation], arbitrary[QualifierOfIdentification]) {
             (refNo, typeOfLocation, qualifier) =>
               val preChange = emptyUserAnswers
@@ -73,8 +76,8 @@ class IsSimplifiedProcedurePageSpec extends PageBehaviours {
 
               postChange.get(AddContactPersonPage) mustBe defined
           }
-        }
       }
     }
   }
+
 }

@@ -33,10 +33,12 @@ import scala.concurrent.Future
 
 class AuthorisationReferenceNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
-  private val formProvider                           = new AuthorisationRefNoFormProvider()
-  private val form                                   = formProvider("identification.authorisation.authorisationReferenceNumber")
-  private val mode                                   = NormalMode
-  private lazy val authorisationReferenceNumberRoute = routes.AuthorisationReferenceNumberController.onPageLoad(mrn, mode).url
+  private val formProvider = new AuthorisationRefNoFormProvider()
+  private val form         = formProvider("identification.authorisation.authorisationReferenceNumber")
+  private val mode         = NormalMode
+
+  private lazy val authorisationReferenceNumberRoute =
+    routes.AuthorisationReferenceNumberController.onPageLoad(mrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -87,7 +89,7 @@ class AuthorisationReferenceNumberControllerSpec extends SpecBase with AppWithDe
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       val request =
         FakeRequest(POST, authorisationReferenceNumberRoute)
@@ -150,4 +152,5 @@ class AuthorisationReferenceNumberControllerSpec extends SpecBase with AppWithDe
 
     }
   }
+
 }

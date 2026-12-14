@@ -31,26 +31,33 @@ class MovementReferenceNumberViewSpec extends InputTextViewBehaviours[MovementRe
 
   override def form: Form[MovementReferenceNumber] = new MovementReferenceNumberFormProvider().apply()
 
-  implicit override val arbitraryT: Arbitrary[MovementReferenceNumber] = arbitraryMovementReferenceNumber
+  override implicit val arbitraryT: Arbitrary[MovementReferenceNumber] = arbitraryMovementReferenceNumber
 
   override def applyView(form: Form[MovementReferenceNumber]): HtmlFormat.Appendable =
     injector.instanceOf[MovementReferenceNumberView].apply(form)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Arrivals")
+  behave.like(pageWithSectionCaption("Arrivals"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint(
-    "This will be 18 characters long and include both letters and numbers."
+  behave.like(
+    pageWithHint(
+      "This will be 18 characters long and include both letters and numbers."
+    )
   )
 
-  behave like pageWithContent("p", "You can find this in the top-right corner of the Transit Accompanying Document (TAD) that’s with the goods.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "You can find this in the top-right corner of the Transit Accompanying Document (TAD) that’s with the goods."
+    )
+  )
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

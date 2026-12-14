@@ -26,8 +26,8 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CustomsOfficesService @Inject() (
-  referenceDataConnector: ReferenceDataConnector,
-  config: FrontendAppConfig
+    referenceDataConnector: ReferenceDataConnector,
+    config: FrontendAppConfig
 )(implicit ec: ExecutionContext) {
 
   def getCustomsOfficesOfArrival(implicit hc: HeaderCarrier): Future[SelectableList[CustomsOffice]] =
@@ -35,4 +35,5 @@ class CustomsOfficesService @Inject() (
       .getCustomsOfficesForCountry(config.countriesOfDestination*)
       .map(_.resolve())
       .map(SelectableList(_))
+
 }

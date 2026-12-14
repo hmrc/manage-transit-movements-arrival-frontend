@@ -35,7 +35,11 @@ import views.html.DeclarationSubmittedView
 import java.time.LocalDateTime
 import scala.concurrent.Future
 
-class DeclarationSubmittedControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DeclarationSubmittedControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val mockSubmissionService: SubmissionService = mock[SubmissionService]
 
@@ -53,29 +57,27 @@ class DeclarationSubmittedControllerSpec extends SpecBase with AppWithDefaultMoc
 
   "Declaration Submitted Controller" - {
 
-    "must return OK and the correct view for a GET" in {
-      forAll(arbitrary[CustomsOffice]) {
-        customsOffice =>
-          beforeEach()
+    "must return OK and the correct view for a GET" in
+      forAll(arbitrary[CustomsOffice]) { customsOffice =>
+        beforeEach()
 
-          when(mockSubmissionService.getMessages(any())(any()))
-            .thenReturn(Future.successful(Seq(ArrivalMessage("IE007", LocalDateTime.now()))))
+        when(mockSubmissionService.getMessages(any())(any()))
+          .thenReturn(Future.successful(Seq(ArrivalMessage("IE007", LocalDateTime.now()))))
 
-          val userAnswers = emptyUserAnswers.setValue(DestinationOfficePage, customsOffice)
-          setExistingUserAnswers(userAnswers)
+        val userAnswers = emptyUserAnswers.setValue(DestinationOfficePage, customsOffice)
+        setExistingUserAnswers(userAnswers)
 
-          val request = FakeRequest(GET, declarationSubmittedRoute)
+        val request = FakeRequest(GET, declarationSubmittedRoute)
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          val view = injector.instanceOf[DeclarationSubmittedView]
+        val view = injector.instanceOf[DeclarationSubmittedView]
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
 
-          contentAsString(result) mustEqual
-            view(mrn, customsOffice)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(mrn, customsOffice)(request, messages).toString
       }
-    }
 
     "must redirect to Session Expired for a GET" - {
       "when no existing data is found" in {
@@ -103,4 +105,5 @@ class DeclarationSubmittedControllerSpec extends SpecBase with AppWithDefaultMoc
       }
     }
   }
+
 }
