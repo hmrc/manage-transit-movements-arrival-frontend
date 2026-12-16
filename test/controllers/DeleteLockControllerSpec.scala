@@ -24,7 +24,7 @@ import play.api.inject.bind
 import services.LockService
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{route, status, GET, *}
+import play.api.test.Helpers.{GET, route, status, *}
 import uk.gov.hmrc.play.bootstrap.binders.RedirectUrl
 
 import scala.concurrent.Future
@@ -54,7 +54,8 @@ class DeleteLockControllerSpec extends SpecBase with AppWithDefaultMockFixtures 
 
           val url = "http://localhost:9485/manage-transit-movements/what-do-you-want-to-do"
 
-          val result = route(app, FakeRequest(GET, routes.DeleteLockController.delete(mrn, Some(RedirectUrl(url))).url)).value
+          val result =
+            route(app, FakeRequest(GET, routes.DeleteLockController.delete(mrn, Some(RedirectUrl(url))).url)).value
 
           status(result) mustEqual SEE_OTHER
           redirectLocation(result).value mustEqual url
@@ -69,7 +70,8 @@ class DeleteLockControllerSpec extends SpecBase with AppWithDefaultMockFixtures 
 
           val url = "https://www.google.com/"
 
-          val result = route(app, FakeRequest(GET, routes.DeleteLockController.delete(mrn, Some(RedirectUrl(url))).url)).value
+          val result =
+            route(app, FakeRequest(GET, routes.DeleteLockController.delete(mrn, Some(RedirectUrl(url))).url)).value
 
           whenReady[Throwable, Assertion](result.failed) {
             _ mustBe a[IllegalArgumentException]
@@ -102,7 +104,8 @@ class DeleteLockControllerSpec extends SpecBase with AppWithDefaultMockFixtures 
 
         val url = "http://localhost:9485/manage-transit-movements/what-do-you-want-to-do"
 
-        val result = route(app, FakeRequest(GET, routes.DeleteLockController.delete(mrn, Some(RedirectUrl(url))).url)).value
+        val result =
+          route(app, FakeRequest(GET, routes.DeleteLockController.delete(mrn, Some(RedirectUrl(url))).url)).value
 
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual url
@@ -133,7 +136,8 @@ class DeleteLockControllerSpec extends SpecBase with AppWithDefaultMockFixtures 
 
         val url = "http://localhost:9485/manage-transit-movements/what-do-you-want-to-do"
 
-        val result = route(app, FakeRequest(GET, routes.DeleteLockController.delete(mrn, Some(RedirectUrl(url))).url)).value
+        val result =
+          route(app, FakeRequest(GET, routes.DeleteLockController.delete(mrn, Some(RedirectUrl(url))).url)).value
 
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual url
@@ -155,4 +159,5 @@ class DeleteLockControllerSpec extends SpecBase with AppWithDefaultMockFixtures 
       }
     }
   }
+
 }

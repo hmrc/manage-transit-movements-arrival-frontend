@@ -37,7 +37,7 @@ trait UserAnswersGenerator extends UserAnswersEntryGenerators {
     }
 
   protected def buildUserAnswers[T](
-    initialUserAnswers: UserAnswers
+      initialUserAnswers: UserAnswers
   )(implicit userAnswersReader: Read[T]): Gen[UserAnswers] = {
 
     def rec(userAnswers: UserAnswers): Gen[UserAnswers] =
@@ -45,11 +45,10 @@ trait UserAnswersGenerator extends UserAnswersEntryGenerators {
         case Left(ReaderError(page, _, _)) =>
           generateAnswer
             .apply(page)
-            .map {
-              value =>
-                userAnswers.copy(
-                  data = userAnswers.data.setObject(page.path, value).getOrElse(userAnswers.data)
-                )
+            .map { value =>
+              userAnswers.copy(
+                data = userAnswers.data.setObject(page.path, value).getOrElse(userAnswers.data)
+              )
             }
             .flatMap(rec)
         case Right(_) => Gen.const(userAnswers)
@@ -66,4 +65,5 @@ trait UserAnswersGenerator extends UserAnswersEntryGenerators {
 
   def arbitraryArrivalAnswers(userAnswers: UserAnswers): Gen[UserAnswers] =
     buildUserAnswers[ArrivalDomain](userAnswers)
+
 }

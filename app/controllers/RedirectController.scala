@@ -25,15 +25,15 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import javax.inject.Inject
 
 class RedirectController @Inject() (
-  actions: Actions,
-  cc: MessagesControllerComponents,
-  sessionService: SessionService
+    actions: Actions,
+    cc: MessagesControllerComponents,
+    sessionService: SessionService
 ) extends FrontendController(cc)
     with I18nSupport {
 
-  def onPageLoad(): Action[AnyContent] = actions.identify() {
-    implicit request =>
-      val result = Redirect(controllers.identification.routes.MovementReferenceNumberController.onPageLoad())
-      sessionService.remove(result)
+  def onPageLoad(): Action[AnyContent] = actions.identify() { implicit request =>
+    val result = Redirect(controllers.identification.routes.MovementReferenceNumberController.onPageLoad())
+    sessionService.remove(result)
   }
+
 }

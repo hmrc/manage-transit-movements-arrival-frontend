@@ -53,63 +53,65 @@ class MainTemplateSpec extends SpecBase with ViewSpecAssertions with AppWithDefa
           val doc = Jsoup.parse(view.toString())
 
           val link = getElementBySelector(doc, ".hmrc-report-technical-issue")
-          getElementHref(link) mustEqual s"http://localhost:9250/contact/report-technical-problem?service=CTCTraders&referrerUrl=$path&useServiceNavigation"
+          getElementHref(
+            link
+          ) mustEqual s"http://localhost:9250/contact/report-technical-problem?service=CTCTraders&referrerUrl=$path&useServiceNavigation"
           link.text() mustEqual "Is this page not working properly? (opens in new tab)"
       }
     }
 
     "when session has an auth token" - {
 
-      implicit lazy val request: FakeRequest[AnyContent] = FakeRequest("GET", path).withSession("authToken" -> "auth123")
+      implicit lazy val request: FakeRequest[AnyContent] =
+        FakeRequest("GET", path).withSession("authToken" -> "auth123")
 
       "must render timeout dialog and sign out link" - {
-        "when mrn defined" in {
-          forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[MovementReferenceNumber]) {
-            (content, title, mrn) =>
-              val view = app.injector
-                .instanceOf[MainTemplate]
-                .apply(title, timeoutEnabled = true, showBackLink = true, Some(mrn)) {
-                  Html.apply(content)
-                }
+        "when mrn defined" in
+          forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[MovementReferenceNumber]) { (content, title, mrn) =>
+            val view = app.injector
+              .instanceOf[MainTemplate]
+              .apply(title, timeoutEnabled = true, showBackLink = true, Some(mrn)) {
+                Html.apply(content)
+              }
 
-              val doc = Jsoup.parse(view.toString())
+            val doc = Jsoup.parse(view.toString())
 
-              val metas = getElementsByTag(doc, "meta")
-              assertElementExists(metas, _.attr("name") == "hmrc-timeout-dialog")
-              assertElementExists(metas, _.attr("data-keep-alive-url") == s"/manage-transit-movements/arrivals/$mrn/keep-alive")
+            val metas = getElementsByTag(doc, "meta")
+            assertElementExists(metas, _.attr("name") == "hmrc-timeout-dialog")
+            assertElementExists(
+              metas,
+              _.attr("data-keep-alive-url") == s"/manage-transit-movements/arrivals/$mrn/keep-alive"
+            )
 
-              val link = getElementByClass(doc, "hmrc-sign-out-nav__link")
-              assertElementContainsText(link, "Sign out")
-              assertElementContainsHref(
-                link,
-                controllers.routes.DeleteLockController.delete(mrn, None).url
-              )
+            val link = getElementByClass(doc, "hmrc-sign-out-nav__link")
+            assertElementContainsText(link, "Sign out")
+            assertElementContainsHref(
+              link,
+              controllers.routes.DeleteLockController.delete(mrn, None).url
+            )
           }
-        }
 
-        "when mrn undefined" in {
-          forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-            (content, title) =>
-              val view = app.injector
-                .instanceOf[MainTemplate]
-                .apply(title, timeoutEnabled = true, showBackLink = true, None) {
-                  Html.apply(content)
-                }
+        "when mrn undefined" in
+          forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (content, title) =>
+            val view = app.injector
+              .instanceOf[MainTemplate]
+              .apply(title, timeoutEnabled = true, showBackLink = true, None) {
+                Html.apply(content)
+              }
 
-              val doc = Jsoup.parse(view.toString())
+            val doc = Jsoup.parse(view.toString())
 
-              val metas = getElementsByTag(doc, "meta")
-              assertElementExists(metas, _.attr("name") == "hmrc-timeout-dialog")
-              assertElementExists(metas, _.attr("data-keep-alive-url") == "/manage-transit-movements/arrivals/keep-alive")
+            val metas = getElementsByTag(doc, "meta")
+            assertElementExists(metas, _.attr("name") == "hmrc-timeout-dialog")
+            assertElementExists(metas, _.attr("data-keep-alive-url") == "/manage-transit-movements/arrivals/keep-alive")
 
-              val link = getElementByClass(doc, "hmrc-sign-out-nav__link")
-              assertElementContainsText(link, "Sign out")
-              assertElementContainsHref(
-                link,
-                "http://localhost:9553/bas-gateway/sign-out-without-state?continue=http://localhost:9514/feedback/manage-transit-movements"
-              )
+            val link = getElementByClass(doc, "hmrc-sign-out-nav__link")
+            assertElementContainsText(link, "Sign out")
+            assertElementContainsHref(
+              link,
+              "http://localhost:9553/bas-gateway/sign-out-without-state?continue=http://localhost:9514/feedback/manage-transit-movements"
+            )
           }
-        }
       }
     }
 
@@ -117,7 +119,7 @@ class MainTemplateSpec extends SpecBase with ViewSpecAssertions with AppWithDefa
 
       implicit lazy val request: FakeRequest[AnyContent] = FakeRequest("GET", path)
 
-      "must not render timeout dialog or sign out link" in {
+      "must not render timeout dialog or sign out link" in
         forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.option(arbitrary[MovementReferenceNumber])) {
           (content, title, mrn) =>
             val view = app.injector
@@ -132,7 +134,6 @@ class MainTemplateSpec extends SpecBase with ViewSpecAssertions with AppWithDefa
             assertElementDoesNotExist(metas, _.attr("name") == "hmrc-timeout-dialog")
             assertElementDoesNotExist(doc, "hmrc-sign-out-nav__link")
         }
-      }
     }
   }
 
@@ -164,56 +165,56 @@ class MainTemplateSpec extends SpecBase with ViewSpecAssertions with AppWithDefa
 
     "when session has an auth token" - {
 
-      implicit lazy val request: FakeRequest[AnyContent] = FakeRequest("GET", path).withSession("authToken" -> "auth123")
+      implicit lazy val request: FakeRequest[AnyContent] =
+        FakeRequest("GET", path).withSession("authToken" -> "auth123")
 
       "must render timeout dialog and sign out link" - {
-        "when mrn defined" in {
-          forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[MovementReferenceNumber]) {
-            (content, title, mrn) =>
-              val view = app.injector
-                .instanceOf[MainTemplate]
-                .apply(title, timeoutEnabled = true, showBackLink = true, Some(mrn)) {
-                  Html.apply(content)
-                }
+        "when mrn defined" in
+          forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[MovementReferenceNumber]) { (content, title, mrn) =>
+            val view = app.injector
+              .instanceOf[MainTemplate]
+              .apply(title, timeoutEnabled = true, showBackLink = true, Some(mrn)) {
+                Html.apply(content)
+              }
 
-              val doc = Jsoup.parse(view.toString())
+            val doc = Jsoup.parse(view.toString())
 
-              val metas = getElementsByTag(doc, "meta")
-              assertElementExists(metas, _.attr("name") == "hmrc-timeout-dialog")
-              assertElementExists(metas, _.attr("data-keep-alive-url") == s"/manage-transit-movements/arrivals/$mrn/keep-alive")
+            val metas = getElementsByTag(doc, "meta")
+            assertElementExists(metas, _.attr("name") == "hmrc-timeout-dialog")
+            assertElementExists(
+              metas,
+              _.attr("data-keep-alive-url") == s"/manage-transit-movements/arrivals/$mrn/keep-alive"
+            )
 
-              val link = getElementByClass(doc, "hmrc-sign-out-nav__link")
-              assertElementContainsText(link, "Sign out")
-              assertElementContainsHref(
-                link,
-                controllers.routes.DeleteLockController.delete(mrn, None).url
-              )
+            val link = getElementByClass(doc, "hmrc-sign-out-nav__link")
+            assertElementContainsText(link, "Sign out")
+            assertElementContainsHref(
+              link,
+              controllers.routes.DeleteLockController.delete(mrn, None).url
+            )
           }
-        }
 
-        "when mrn undefined" in {
-          forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-            (content, title) =>
-              val view = app.injector
-                .instanceOf[MainTemplate]
-                .apply(title, timeoutEnabled = true, showBackLink = true, None) {
-                  Html.apply(content)
-                }
+        "when mrn undefined" in
+          forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (content, title) =>
+            val view = app.injector
+              .instanceOf[MainTemplate]
+              .apply(title, timeoutEnabled = true, showBackLink = true, None) {
+                Html.apply(content)
+              }
 
-              val doc = Jsoup.parse(view.toString())
+            val doc = Jsoup.parse(view.toString())
 
-              val metas = getElementsByTag(doc, "meta")
-              assertElementExists(metas, _.attr("name") == "hmrc-timeout-dialog")
-              assertElementExists(metas, _.attr("data-keep-alive-url") == "/manage-transit-movements/arrivals/keep-alive")
+            val metas = getElementsByTag(doc, "meta")
+            assertElementExists(metas, _.attr("name") == "hmrc-timeout-dialog")
+            assertElementExists(metas, _.attr("data-keep-alive-url") == "/manage-transit-movements/arrivals/keep-alive")
 
-              val link = getElementByClass(doc, "hmrc-sign-out-nav__link")
-              assertElementContainsText(link, "Sign out")
-              assertElementContainsHref(
-                link,
-                "http://localhost:9553/bas-gateway/sign-out-without-state?continue=http://localhost:9514/feedback/manage-transit-movements"
-              )
+            val link = getElementByClass(doc, "hmrc-sign-out-nav__link")
+            assertElementContainsText(link, "Sign out")
+            assertElementContainsHref(
+              link,
+              "http://localhost:9553/bas-gateway/sign-out-without-state?continue=http://localhost:9514/feedback/manage-transit-movements"
+            )
           }
-        }
       }
     }
 
@@ -221,7 +222,7 @@ class MainTemplateSpec extends SpecBase with ViewSpecAssertions with AppWithDefa
 
       implicit lazy val request: FakeRequest[AnyContent] = FakeRequest("GET", path)
 
-      "must not render timeout dialog or sign out link" in {
+      "must not render timeout dialog or sign out link" in
         forAll(Gen.alphaNumStr, Gen.alphaNumStr, Gen.option(arbitrary[MovementReferenceNumber])) {
           (content, title, mrn) =>
             val view = app.injector
@@ -236,7 +237,7 @@ class MainTemplateSpec extends SpecBase with ViewSpecAssertions with AppWithDefa
             assertElementDoesNotExist(metas, _.attr("name") == "hmrc-timeout-dialog")
             assertElementDoesNotExist(doc, "hmrc-sign-out-nav__link")
         }
-      }
     }
   }
+
 }

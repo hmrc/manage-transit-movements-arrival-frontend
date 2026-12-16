@@ -36,15 +36,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class TypeOfLocationController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: ArrivalNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: TypeOfLocationView,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  service: ReferenceDataDynamicRadioService
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: ArrivalNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: TypeOfLocationView,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    service: ReferenceDataDynamicRadioService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -56,36 +56,33 @@ class TypeOfLocationController @Inject() (
     actions
       .requireData(mrn)
       .andThen(getMandatoryPage(IsSimplifiedProcedurePage))
-      .async {
-        implicit request =>
-          service.getTypesOfLocation().map {
-            typesOfLocation =>
-              val preparedForm = request.userAnswers.get(TypeOfLocationPage) match {
-                case None        => form(typesOfLocation)
-                case Some(value) => form(typesOfLocation).fill(value)
-              }
-
-              Ok(view(preparedForm, mrn, typesOfLocation, mode))
+      .async { implicit request =>
+        service.getTypesOfLocation().map { typesOfLocation =>
+          val preparedForm = request.userAnswers.get(TypeOfLocationPage) match {
+            case None        => form(typesOfLocation)
+            case Some(value) => form(typesOfLocation).fill(value)
           }
+
+          Ok(view(preparedForm, mrn, typesOfLocation, mode))
+        }
       }
 
   def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] =
     actions
       .requireData(mrn)
       .andThen(getMandatoryPage(IsSimplifiedProcedurePage))
-      .async {
-        implicit request =>
-          service.getTypesOfLocation().flatMap {
-            typesOfLocation =>
-              form(typesOfLocation)
-                .bindFromRequest()
-                .fold(
-                  formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, typesOfLocation, mode))),
-                  value => {
-                    val navigator: UserAnswersNavigator = navigatorProvider(mode)
-                    TypeOfLocationPage.writeToUserAnswers(value).writeToSession(sessionRepository).navigateWith(navigator)
-                  }
-                )
-          }
+      .async { implicit request =>
+        service.getTypesOfLocation().flatMap { typesOfLocation =>
+          form(typesOfLocation)
+            .bindFromRequest()
+            .fold(
+              formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, typesOfLocation, mode))),
+              value => {
+                val navigator: UserAnswersNavigator = navigatorProvider(mode)
+                TypeOfLocationPage.writeToUserAnswers(value).writeToSession(sessionRepository).navigateWith(navigator)
+              }
+            )
+        }
       }
+
 }

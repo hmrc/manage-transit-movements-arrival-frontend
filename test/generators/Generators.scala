@@ -56,14 +56,10 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with ViewMode
   }
 
   def intsLargerThanMaxValue: Gen[BigInt] =
-    arbitrary[BigInt] suchThat (
-      x => x > Int.MaxValue
-    )
+    arbitrary[BigInt].suchThat(x => x > Int.MaxValue)
 
   def intsSmallerThanMinValue: Gen[BigInt] =
-    arbitrary[BigInt] suchThat (
-      x => x < Int.MinValue
-    )
+    arbitrary[BigInt].suchThat(x => x < Int.MinValue)
 
   def nonNumerics: Gen[String] =
     Gen.nonEmptyListOf[Char](Gen.alphaChar).map(_.mkString)
@@ -75,20 +71,16 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with ViewMode
       .map("%f".format(_))
 
   def intsBelowValue(value: Int): Gen[Int] =
-    arbitrary[Int] suchThat (_ < value)
+    arbitrary[Int].suchThat(_ < value)
 
   def intsAboveValue(value: Int): Gen[Int] =
-    arbitrary[Int] suchThat (_ > value)
+    arbitrary[Int].suchThat(_ > value)
 
   def intsOutsideRange(min: Int, max: Int): Gen[Int] =
-    arbitrary[Int] retryUntil (
-      x => x < min || x > max
-    )
+    arbitrary[Int].retryUntil(x => x < min || x > max)
 
   def intsInsideRange(min: Int, max: Int): Gen[Int] =
-    arbitrary[Int] retryUntil (
-      x => x > min && x < max
-    )
+    arbitrary[Int].retryUntil(x => x > min && x < max)
 
   def positiveIntsMinMax(min: Int, max: Int): Gen[Int] = Gen.choose(min, max)
 
@@ -151,7 +143,7 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with ViewMode
     } yield chars.mkString
 
   def stringsExceptSpecificValues(excluded: Seq[String]): Gen[String] =
-    nonEmptyString suchThat (!excluded.contains(_))
+    nonEmptyString.suchThat(!excluded.contains(_))
 
   def oneOf[T](xs: Seq[Gen[T]]): Gen[T] =
     if (xs.isEmpty) {
@@ -194,9 +186,8 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with ViewMode
     def toMillis(date: LocalDate): Long =
       date.atStartOfDay.atZone(ZoneOffset.UTC).toInstant.toEpochMilli
 
-    Gen.choose(toMillis(min), toMillis(max)).map {
-      millis =>
-        Instant.ofEpochMilli(millis).atOffset(ZoneOffset.UTC).toLocalDate
+    Gen.choose(toMillis(min), toMillis(max)).map { millis =>
+      Instant.ofEpochMilli(millis).atOffset(ZoneOffset.UTC).toLocalDate
     }
   }
 
@@ -205,9 +196,8 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with ViewMode
     def toMillis(date: LocalDateTime): Long =
       date.atZone(ZoneOffset.UTC).toInstant.toEpochMilli
 
-    Gen.choose(toMillis(min), toMillis(max)).map {
-      millis =>
-        Instant.ofEpochMilli(millis).atOffset(ZoneOffset.UTC).toLocalDateTime
+    Gen.choose(toMillis(min), toMillis(max)).map { millis =>
+      Instant.ofEpochMilli(millis).atOffset(ZoneOffset.UTC).toLocalDateTime
     }
   }
 
@@ -225,4 +215,5 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with ViewMode
   implicit lazy val arbitraryAny: Arbitrary[Any] = Arbitrary {
     Gen.oneOf[Any](Gen.alphaNumStr, arbitrary[Int])
   }
+
 }

@@ -45,7 +45,7 @@ class CustomsOfficeControllerSpec extends SpecBase with AppWithDefaultMockFixtur
   private val mode         = NormalMode
 
   private val mockCustomsOfficesService: CustomsOfficesService = mock[CustomsOfficesService]
-  private lazy val customsofficeRoute                          = routes.CustomsOfficeController.onPageLoad(mrn, mode).url
+  private lazy val customsofficeRoute = routes.CustomsOfficeController.onPageLoad(mrn, mode).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -95,7 +95,7 @@ class CustomsOfficeControllerSpec extends SpecBase with AppWithDefaultMockFixtur
     "must redirect to the next page when valid data is submitted" in {
 
       when(mockCustomsOfficesService.getCustomsOfficesOfArrival(any())).thenReturn(Future.successful(customsOfficeList))
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -154,4 +154,5 @@ class CustomsOfficeControllerSpec extends SpecBase with AppWithDefaultMockFixtur
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad(Some(mrn)).url
     }
   }
+
 }

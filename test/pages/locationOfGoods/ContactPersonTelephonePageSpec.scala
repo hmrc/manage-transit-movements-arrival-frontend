@@ -28,4 +28,5 @@ class ContactPersonTelephonePageSpec extends PageBehaviours {
 
     beRemovable[String](ContactPersonTelephonePage)
   }
+
 }

@@ -28,7 +28,8 @@ class FrontendAppConfig @Inject() (configuration: Configuration) {
 
   val apiVersion: String = "2.0"
 
-  lazy val disableUnLocodeExtendedLookup: Boolean = configuration.get[Boolean]("feature-flags.disable-un-locode-extended-lookup")
+  lazy val disableUnLocodeExtendedLookup: Boolean =
+    configuration.get[Boolean]("feature-flags.disable-un-locode-extended-lookup")
 
   lazy val countriesOfDestination: Seq[String] = configuration.get[Seq[String]]("countriesOfDestination")
 
@@ -38,7 +39,7 @@ class FrontendAppConfig @Inject() (configuration: Configuration) {
   val userResearchUrl: String         = configuration.get[String]("urls.userResearch")
   val showUserResearchBanner: Boolean = configuration.get[Boolean]("banners.showUserResearch")
 
-  val signOutUrl: String          = configuration.get[String]("urls.logoutContinue") + configuration.get[String]("urls.feedback")
+  val signOutUrl: String = configuration.get[String]("urls.logoutContinue") + configuration.get[String]("urls.feedback")
   val loginHmrcServiceUrl: String = configuration.get[String]("urls.loginHmrcService")
 
   lazy val manageTransitMovementsUrl: String = configuration.get[String]("urls.manageTransitMovementsFrontend")
@@ -50,12 +51,14 @@ class FrontendAppConfig @Inject() (configuration: Configuration) {
   lazy val loginUrl: String         = configuration.get[String]("urls.login")
   lazy val loginContinueUrl: String = configuration.get[String]("urls.loginContinue")
 
-  lazy val customsReferenceDataUrl: String = configuration.get[Service]("microservice.services.customs-reference-data").fullServiceUrl
+  lazy val customsReferenceDataUrl: String =
+    configuration.get[Service]("microservice.services.customs-reference-data").fullServiceUrl
 
   lazy val timeoutSeconds: Int   = configuration.get[Int]("session.timeoutSeconds")
   lazy val countdownSeconds: Int = configuration.get[Int]("session.countdownSeconds")
 
-  lazy val enrolmentProxyUrl: String = configuration.get[Service]("microservice.services.enrolment-store-proxy").fullServiceUrl
+  lazy val enrolmentProxyUrl: String =
+    configuration.get[Service]("microservice.services.enrolment-store-proxy").fullServiceUrl
 
   lazy val nctsHelpdeskUrl: String  = configuration.get[String]("urls.nctsHelpdesk")
   lazy val nctsEnquiriesUrl: String = configuration.get[String]("urls.nctsEnquiries")
@@ -70,13 +73,15 @@ class FrontendAppConfig @Inject() (configuration: Configuration) {
 
   lazy val maxIdentificationAuthorisations: Int = configuration.get[Int]("limits.maxIdentificationAuthorisations")
 
-  lazy val cacheUrl: String = configuration.get[Service]("microservice.services.manage-transit-movements-arrival-cache").fullServiceUrl
+  lazy val cacheUrl: String =
+    configuration.get[Service]("microservice.services.manage-transit-movements-arrival-cache").fullServiceUrl
 
   val isTraderTest: Boolean            = configuration.get[Boolean]("trader-test.enabled")
   val feedbackEmail: String            = configuration.get[String]("trader-test.feedback.email")
   val allowedRedirectUrls: Seq[String] = configuration.get[Seq[String]]("urls.allowedRedirects")
 
-  def signOutAndUnlockUrl(mrn: Option[MovementReferenceNumber]): String = mrn.map(routes.DeleteLockController.delete(_, None).url).getOrElse(signOutUrl)
+  def signOutAndUnlockUrl(mrn: Option[MovementReferenceNumber]): String =
+    mrn.map(routes.DeleteLockController.delete(_, None).url).getOrElse(signOutUrl)
 
   def mailto(implicit request: Request[?], messages: Messages): String = {
     val subject = messages("site.email.subject")
@@ -96,4 +101,5 @@ class FrontendAppConfig @Inject() (configuration: Configuration) {
 
     s"mailto:$feedbackEmail?subject=$subject&body=$body"
   }
+
 }

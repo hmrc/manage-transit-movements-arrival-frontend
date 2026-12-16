@@ -37,23 +37,29 @@ class MovementReferenceNumberFormProviderSpec extends StringFieldBehaviours with
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      arbitrary[MovementReferenceNumber].map(_.toString)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        arbitrary[MovementReferenceNumber].map(_.toString)
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithExactLength(
-      form,
-      fieldName,
-      exactLength = mrnLength,
-      lengthError = FormError(fieldName, lengthKey)
+    behave.like(
+      fieldWithExactLength(
+        form,
+        fieldName,
+        exactLength = mrnLength,
+        lengthError = FormError(fieldName, lengthKey)
+      )
     )
 
     "must not bind MRN with invalid characters" in {
@@ -74,4 +80,5 @@ class MovementReferenceNumberFormProviderSpec extends StringFieldBehaviours with
       result.value.value mustEqual str
     }
   }
+
 }

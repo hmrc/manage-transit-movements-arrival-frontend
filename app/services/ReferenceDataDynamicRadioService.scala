@@ -26,7 +26,7 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ReferenceDataDynamicRadioService @Inject() (
-  referenceDataConnector: ReferenceDataConnector
+    referenceDataConnector: ReferenceDataConnector
 )(implicit ec: ExecutionContext) {
 
   def getTypesOfLocation()(implicit hc: HeaderCarrier): Future[Seq[TypeOfLocation]] =
@@ -36,9 +36,11 @@ class ReferenceDataDynamicRadioService @Inject() (
       .map(_.toSeq)
       .map(_.filterNot(_.code == AuthorisedPlace))
 
-  def getIdentifications(typeOfLocation: TypeOfLocation)(implicit hc: HeaderCarrier): Future[Seq[QualifierOfIdentification]] = {
+  def getIdentifications(
+      typeOfLocation: TypeOfLocation
+  )(implicit hc: HeaderCarrier): Future[Seq[QualifierOfIdentification]] = {
     def filterQualifierOfIdentificationUserAnswers(
-      qualifiersOfIdentification: Seq[QualifierOfIdentification]
+        qualifiersOfIdentification: Seq[QualifierOfIdentification]
     ): Seq[QualifierOfIdentification] =
       typeOfLocation.code match {
         case DesignatedLocation =>
@@ -56,4 +58,5 @@ class ReferenceDataDynamicRadioService @Inject() (
       .map(_.toSeq)
       .map(filterQualifierOfIdentificationUserAnswers)
   }
+
 }

@@ -48,4 +48,5 @@ class MovementReferenceNumberFormProvider @Inject() extends Mappings {
         invalidMRNKey
       )
     )
+
 }

@@ -31,17 +31,15 @@ class TypeOfLocationPageSpec extends PageBehaviours {
     beRemovable[TypeOfLocation](TypeOfLocationPage)
 
     "cleanup" - {
-      "must remove Qualifier of identification" in {
-        forAll(arbitrary[TypeOfLocation]) {
-          locationType =>
-            val userAnswers = emptyUserAnswers
-              .setValue(TypeOfLocationPage, locationType)
+      "must remove Qualifier of identification" in
+        forAll(arbitrary[TypeOfLocation]) { locationType =>
+          val userAnswers = emptyUserAnswers
+            .setValue(TypeOfLocationPage, locationType)
 
-            val result = userAnswers.setValue(TypeOfLocationPage, locationType)
+          val result = userAnswers.setValue(TypeOfLocationPage, locationType)
 
-            result.get(QualifierOfIdentificationPage) must not be defined
+          result.get(QualifierOfIdentificationPage) must not be defined
         }
-      }
     }
   }
 

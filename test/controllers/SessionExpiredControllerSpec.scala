@@ -87,4 +87,5 @@ class SessionExpiredControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       }
     }
   }
+
 }

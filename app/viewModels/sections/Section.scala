@@ -34,4 +34,5 @@ object Section {
 
   def apply(rows: Seq[SummaryListRow]): Section =
     new Section(None, rows, None)
+
 }

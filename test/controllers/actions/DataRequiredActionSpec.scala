@@ -63,7 +63,8 @@ class DataRequiredActionSpec extends SpecBase with ScalaCheckPropertyChecks {
 
             val harness = new Harness(ignoreSubmissionStatus)
 
-            val result = harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Some(userAnswers))).map(_.left.value)
+            val result =
+              harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Some(userAnswers))).map(_.left.value)
 
             status(result) mustEqual 303
             redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad(Some(mrn)).url
@@ -71,22 +72,19 @@ class DataRequiredActionSpec extends SpecBase with ScalaCheckPropertyChecks {
         }
 
         "and answers have not previously been submitted" - {
-          "must return Right with DataRequest" in {
-            forAll(Gen.oneOf(SubmissionStatus.NotSubmitted, SubmissionStatus.Amending)) {
-              submissionStatus =>
-                val userAnswers = UserAnswers(mrn, eoriNumber, Json.obj(), submissionStatus = submissionStatus)
+          "must return Right with DataRequest" in
+            forAll(Gen.oneOf(SubmissionStatus.NotSubmitted, SubmissionStatus.Amending)) { submissionStatus =>
+              val userAnswers = UserAnswers(mrn, eoriNumber, Json.obj(), submissionStatus = submissionStatus)
 
-                val harness = new Harness(ignoreSubmissionStatus)
+              val harness = new Harness(ignoreSubmissionStatus)
 
-                val result = harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Some(userAnswers)))
+              val result = harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Some(userAnswers)))
 
-                whenReady[Either[Result, DataRequest[?]], Assertion](result) {
-                  result =>
-                    result.value.userAnswers mustEqual userAnswers
-                    result.value.eoriNumber mustEqual eoriNumber
-                }
+              whenReady[Either[Result, DataRequest[?]], Assertion](result) { result =>
+                result.value.userAnswers mustEqual userAnswers
+                result.value.eoriNumber mustEqual eoriNumber
+              }
             }
-          }
         }
       }
     }
@@ -110,7 +108,7 @@ class DataRequiredActionSpec extends SpecBase with ScalaCheckPropertyChecks {
 
       "when there are UserAnswers" - {
 
-        "must return Right with DataRequest" in {
+        "must return Right with DataRequest" in
           forAll(Gen.oneOf(SubmissionStatus.NotSubmitted, SubmissionStatus.Submitted, SubmissionStatus.Amending)) {
             submissionStatus =>
               val userAnswers = UserAnswers(mrn, eoriNumber, Json.obj(), submissionStatus = submissionStatus)
@@ -119,14 +117,13 @@ class DataRequiredActionSpec extends SpecBase with ScalaCheckPropertyChecks {
 
               val result = harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Some(userAnswers)))
 
-              whenReady[Either[Result, DataRequest[?]], Assertion](result) {
-                result =>
-                  result.value.userAnswers mustEqual userAnswers
-                  result.value.eoriNumber mustEqual eoriNumber
+              whenReady[Either[Result, DataRequest[?]], Assertion](result) { result =>
+                result.value.userAnswers mustEqual userAnswers
+                result.value.eoriNumber mustEqual eoriNumber
               }
           }
-        }
       }
     }
   }
+
 }

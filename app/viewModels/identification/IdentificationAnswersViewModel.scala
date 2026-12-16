@@ -45,5 +45,7 @@ object IdentificationAnswersViewModel {
 
       new IdentificationAnswersViewModel(section)
     }
+
   }
+
 }

@@ -28,10 +28,12 @@ import uk.gov.hmrc.play.http.HeaderCarrierConverter
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class DataRetrievalActionProviderImpl @Inject() (sessionRepository: SessionRepository)(implicit ec: ExecutionContext) extends DataRetrievalActionProvider {
+class DataRetrievalActionProviderImpl @Inject() (sessionRepository: SessionRepository)(implicit ec: ExecutionContext)
+    extends DataRetrievalActionProvider {
 
   def apply(mrn: MovementReferenceNumber): ActionRefiner[IdentifierRequest, OptionalDataRequest] =
     new DataRetrievalAction(mrn, sessionRepository)
+
 }
 
 trait DataRetrievalActionProvider {
@@ -40,8 +42,8 @@ trait DataRetrievalActionProvider {
 }
 
 class DataRetrievalAction(
-  mrn: MovementReferenceNumber,
-  sessionRepository: SessionRepository
+    mrn: MovementReferenceNumber,
+    sessionRepository: SessionRepository
 )(implicit protected val executionContext: ExecutionContext)
     extends ActionRefiner[IdentifierRequest, OptionalDataRequest] {
 
@@ -49,13 +51,10 @@ class DataRetrievalAction(
     implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
     sessionRepository
       .get(mrn.toString)
-      .map {
-        userAnswers =>
-          Right(OptionalDataRequest(request.request, request.eoriNumber, userAnswers))
-      }
-      .recover {
-        case _: IsTransitionalStateException =>
-          Left(Redirect(controllers.routes.DraftNoLongerAvailableController.onPageLoad()))
+      .map(userAnswers => Right(OptionalDataRequest(request.request, request.eoriNumber, userAnswers)))
+      .recover { case _: IsTransitionalStateException =>
+        Left(Redirect(controllers.routes.DraftNoLongerAvailableController.onPageLoad()))
       }
   }
+
 }

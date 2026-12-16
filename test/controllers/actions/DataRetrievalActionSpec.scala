@@ -51,9 +51,8 @@ class DataRetrievalActionSpec extends SpecBase with Generators {
 
         val result = harness.callRefine(IdentifierRequest(fakeRequest, eoriNumber))
 
-        whenReady[Either[Result, OptionalDataRequest[?]], Assertion](result) {
-          result =>
-            result.value.userAnswers must not be defined
+        whenReady[Either[Result, OptionalDataRequest[?]], Assertion](result) { result =>
+          result.value.userAnswers must not be defined
         }
       }
     }
@@ -69,9 +68,8 @@ class DataRetrievalActionSpec extends SpecBase with Generators {
 
         val result = harness.callRefine(IdentifierRequest(fakeRequest, eoriNumber))
 
-        whenReady[Either[Result, OptionalDataRequest[?]], Assertion](result) {
-          result =>
-            result.value.userAnswers mustBe defined
+        whenReady[Either[Result, OptionalDataRequest[?]], Assertion](result) { result =>
+          result.value.userAnswers mustBe defined
         }
       }
     }
@@ -92,4 +90,5 @@ class DataRetrievalActionSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

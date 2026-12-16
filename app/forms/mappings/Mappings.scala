@@ -27,55 +27,58 @@ trait Mappings extends Formatters with Constraints {
   protected def text(errorKey: String = "error.required", args: Seq[Any] = Seq.empty): FieldMapping[String] =
     adaptedText(errorKey, args)(identity)
 
-  protected def adaptedText(errorKey: String = "error.required", args: Seq[Any] = Seq.empty)(f: String => String): FieldMapping[String] =
+  protected def adaptedText(errorKey: String = "error.required", args: Seq[Any] = Seq.empty)(
+      f: String => String
+  ): FieldMapping[String] =
     of(stringFormatter(errorKey, args)(f))
 
   protected def int(
-    requiredKey: String = "error.required",
-    wholeNumberKey: String = "error.wholeNumber",
-    nonNumericKey: String = "error.nonNumeric"
+      requiredKey: String = "error.required",
+      wholeNumberKey: String = "error.wholeNumber",
+      nonNumericKey: String = "error.nonNumeric"
   ): FieldMapping[Int] =
     of(intFormatter(requiredKey, wholeNumberKey, nonNumericKey))
 
   protected def boolean(
-    requiredKey: String = "error.required",
-    invalidKey: String = "error.boolean",
-    args: Seq[Any] = Seq.empty
+      requiredKey: String = "error.required",
+      invalidKey: String = "error.boolean",
+      args: Seq[Any] = Seq.empty
   ): FieldMapping[Boolean] =
     of(booleanFormatter(requiredKey, invalidKey, args))
 
   protected def enumerable[A <: Radioable[A]](
-    requiredKey: String = "error.required",
-    invalidKey: String = "error.invalid"
+      requiredKey: String = "error.required",
+      invalidKey: String = "error.invalid"
   )(implicit ev: Enumerable[A]): FieldMapping[A] =
     of(enumerableFormatter[A](requiredKey, invalidKey))
 
   protected def localDate(
-    invalidKey: String,
-    requiredKey: String
+      invalidKey: String,
+      requiredKey: String
   ): FieldMapping[LocalDate] =
     of(new LocalDateFormatter(invalidKey, requiredKey))
 
   protected def mrn(
-    requiredKey: String,
-    lengthKey: String,
-    invalidCharacterKey: String,
-    invalidMRNKey: String
+      requiredKey: String,
+      lengthKey: String,
+      invalidCharacterKey: String,
+      invalidMRNKey: String
   ): FieldMapping[MovementReferenceNumber] =
     of(mrnFormatter(requiredKey, lengthKey, invalidCharacterKey, invalidMRNKey))
 
   protected def mrnUnsafe(
-    requiredKey: String,
-    lengthKey: String,
-    invalidCharacterKey: String,
-    invalidMRNKey: String
+      requiredKey: String,
+      lengthKey: String,
+      invalidCharacterKey: String,
+      invalidMRNKey: String
   ): FieldMapping[MovementReferenceNumber] =
     of(mrnFormatterUnsafe(requiredKey, lengthKey, invalidCharacterKey, invalidMRNKey))
 
   protected def selectable[T <: Selectable](
-    selectableList: SelectableList[T],
-    errorKey: String = "error.required",
-    args: Seq[Any] = Seq.empty
+      selectableList: SelectableList[T],
+      errorKey: String = "error.required",
+      args: Seq[Any] = Seq.empty
   ): FieldMapping[T] =
     of(selectableFormatter[T](selectableList, errorKey, args))
+
 }

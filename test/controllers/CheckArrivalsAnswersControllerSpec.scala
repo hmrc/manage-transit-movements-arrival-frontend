@@ -91,51 +91,47 @@ class CheckArrivalsAnswersControllerSpec extends SpecBase with AppWithDefaultMoc
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad(Some(mrn)).url
     }
 
-    "must redirect to Declaration Submitted when submission succeeds" in {
-      forAll(userAnswersGen) {
-        userAnswers =>
-          beforeEach()
+    "must redirect to Declaration Submitted when submission succeeds" in
+      forAll(userAnswersGen) { userAnswers =>
+        beforeEach()
 
-          setExistingUserAnswers(userAnswers)
+        setExistingUserAnswers(userAnswers)
 
-          when(mockSubmissionService.post(any())(any()))
-            .thenReturn(response(OK))
+        when(mockSubmissionService.post(any())(any()))
+          .thenReturn(response(OK))
 
-          val request = FakeRequest(POST, routes.CheckArrivalsAnswersController.onSubmit(mrn).url)
+        val request = FakeRequest(POST, routes.CheckArrivalsAnswersController.onSubmit(mrn).url)
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
+        status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual
-            routes.DeclarationSubmittedController.onPageLoad(mrn).url
+        redirectLocation(result).value mustEqual
+          routes.DeclarationSubmittedController.onPageLoad(mrn).url
 
-          verify(mockSessionService).remove(any())(any())
+        verify(mockSessionService).remove(any())(any())
       }
-    }
 
-    "must redirect to technical difficulties when submission fails" in {
-      forAll(arbitraryArrivalAnswers(emptyUserAnswers), Gen.choose(400: Int, 599: Int)) {
-        (userAnswers, errorCode) =>
-          beforeEach()
+    "must redirect to technical difficulties when submission fails" in
+      forAll(arbitraryArrivalAnswers(emptyUserAnswers), Gen.choose(400: Int, 599: Int)) { (userAnswers, errorCode) =>
+        beforeEach()
 
-          setExistingUserAnswers(userAnswers)
+        setExistingUserAnswers(userAnswers)
 
-          when(mockSubmissionService.post(any())(any()))
-            .thenReturn(response(errorCode))
+        when(mockSubmissionService.post(any())(any()))
+          .thenReturn(response(errorCode))
 
-          val request = FakeRequest(POST, routes.CheckArrivalsAnswersController.onSubmit(mrn).url)
+        val request = FakeRequest(POST, routes.CheckArrivalsAnswersController.onSubmit(mrn).url)
 
-          val result = route(app, request).value
+        val result = route(app, request).value
 
-          status(result) mustEqual SEE_OTHER
+        status(result) mustEqual SEE_OTHER
 
-          redirectLocation(result).value mustEqual
-            routes.ErrorController.technicalDifficulties().url
+        redirectLocation(result).value mustEqual
+          routes.ErrorController.technicalDifficulties().url
 
-          verify(mockSessionService).remove(any())(any())
+        verify(mockSessionService).remove(any())(any())
       }
-    }
 
     "must redirect to unanswered page when answers incomplete" in {
       setExistingUserAnswers(emptyUserAnswers)
@@ -155,4 +151,5 @@ class CheckArrivalsAnswersControllerSpec extends SpecBase with AppWithDefaultMoc
       verifyNoInteractions(mockSessionService)
     }
   }
+
 }

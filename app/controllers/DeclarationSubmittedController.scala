@@ -30,11 +30,11 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class DeclarationSubmittedController @Inject() (
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  cc: MessagesControllerComponents,
-  view: DeclarationSubmittedView,
-  submissionService: SubmissionService
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    cc: MessagesControllerComponents,
+    view: DeclarationSubmittedView,
+    submissionService: SubmissionService
 )(implicit ec: ExecutionContext)
     extends FrontendController(cc)
     with I18nSupport
@@ -43,16 +43,15 @@ class DeclarationSubmittedController @Inject() (
   def onPageLoad(mrn: MovementReferenceNumber): Action[AnyContent] = actions
     .requireDataNoLock(mrn)
     .andThen(getMandatoryPage(DestinationOfficePage))
-    .async {
-      implicit request =>
-        submissionService.getMessages(mrn).map {
-          messages =>
-            if (messages.map(_.`type`).contains("IE007")) {
-              Ok(view(mrn, request.arg))
-            } else {
-              logger.warn(s"IE007 not found for MRN $mrn")
-              InternalServerError
-            }
+    .async { implicit request =>
+      submissionService.getMessages(mrn).map { messages =>
+        if (messages.map(_.`type`).contains("IE007")) {
+          Ok(view(mrn, request.arg))
+        } else {
+          logger.warn(s"IE007 not found for MRN $mrn")
+          InternalServerError
         }
+      }
     }
+
 }

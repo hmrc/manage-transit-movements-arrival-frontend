@@ -126,8 +126,10 @@ class MovementReferenceNumberControllerSpec extends SpecBase with AppWithDefault
     "must redirect to the next page with NormalMode" - {
       "when valid data is submitted" - {
         "and user answers not found in session repository" in {
-          when(mockSessionRepository.get(any())(any())) `thenReturn` Future.successful(None) `thenReturn` Future.successful(Some(emptyUserAnswers))
-          when(mockSessionRepository.put(any())(any())) `thenReturn` Future.successful(true)
+          when(mockSessionRepository.get(any())(any()))
+            .`thenReturn`(Future.successful(None))
+            .`thenReturn`(Future.successful(Some(emptyUserAnswers)))
+          when(mockSessionRepository.put(any())(any())).`thenReturn`(Future.successful(true))
 
           setNoExistingUserAnswers()
 
@@ -162,7 +164,7 @@ class MovementReferenceNumberControllerSpec extends SpecBase with AppWithDefault
               .thenReturn(Future.successful(arrivalMessages))
 
             val userAnswers = emptyUserAnswers.copy(submissionStatus = SubmissionStatus.Submitted)
-            when(mockSessionRepository.get(any())(any())) `thenReturn` Future.successful(Some(userAnswers))
+            when(mockSessionRepository.get(any())(any())).`thenReturn`(Future.successful(Some(userAnswers)))
 
             setNoExistingUserAnswers()
 
@@ -184,31 +186,29 @@ class MovementReferenceNumberControllerSpec extends SpecBase with AppWithDefault
             userAnswersCaptor.getValue mustEqual userAnswers.copy(submissionStatus = SubmissionStatus.Amending)
           }
 
-          "and answers have not previously been submitted" in {
-            forAll(Gen.oneOf(SubmissionStatus.NotSubmitted, SubmissionStatus.Amending)) {
-              submissionStatus =>
-                beforeEach()
+          "and answers have not previously been submitted" in
+            forAll(Gen.oneOf(SubmissionStatus.NotSubmitted, SubmissionStatus.Amending)) { submissionStatus =>
+              beforeEach()
 
-                val userAnswers = emptyUserAnswers.copy(submissionStatus = submissionStatus)
-                when(mockSessionRepository.get(any())(any())) `thenReturn` Future.successful(Some(userAnswers))
+              val userAnswers = emptyUserAnswers.copy(submissionStatus = submissionStatus)
+              when(mockSessionRepository.get(any())(any())).`thenReturn`(Future.successful(Some(userAnswers)))
 
-                setNoExistingUserAnswers()
+              setNoExistingUserAnswers()
 
-                val request = FakeRequest(POST, movementReferenceNumberRoute)
-                  .withFormUrlEncodedBody(("value", mrn.toString))
+              val request = FakeRequest(POST, movementReferenceNumberRoute)
+                .withFormUrlEncodedBody(("value", mrn.toString))
 
-                val result = route(app, request).value
+              val result = route(app, request).value
 
-                status(result) mustEqual SEE_OTHER
-                redirectLocation(result).value mustEqual
-                  controllers.identification.routes.DestinationOfficeController.onPageLoad(mrn, CheckMode).url
+              status(result) mustEqual SEE_OTHER
+              redirectLocation(result).value mustEqual
+                controllers.identification.routes.DestinationOfficeController.onPageLoad(mrn, CheckMode).url
 
-                verify(mockSessionRepository).get(eqTo(mrn.toString))(any())
-                verify(mockSessionRepository, never()).put(any())(any())
-                verify(mockSessionRepository, never()).set(any())(any())
-                verify(mockSessionService).set(any(), eqTo(mrn))(any())
+              verify(mockSessionRepository).get(eqTo(mrn.toString))(any())
+              verify(mockSessionRepository, never()).put(any())(any())
+              verify(mockSessionRepository, never()).set(any())(any())
+              verify(mockSessionService).set(any(), eqTo(mrn))(any())
             }
-          }
         }
       }
     }
@@ -247,7 +247,7 @@ class MovementReferenceNumberControllerSpec extends SpecBase with AppWithDefault
           .thenReturn(Future.successful(arrivalMessages))
 
         val userAnswers = emptyUserAnswers.copy(submissionStatus = SubmissionStatus.Submitted)
-        when(mockSessionRepository.get(any())(any())) `thenReturn` Future.successful(Some(userAnswers))
+        when(mockSessionRepository.get(any())(any())).`thenReturn`(Future.successful(Some(userAnswers)))
 
         setNoExistingUserAnswers()
 
@@ -276,31 +276,29 @@ class MovementReferenceNumberControllerSpec extends SpecBase with AppWithDefault
         verify(mockSessionRepository, never()).set(any())(any())
       }
 
-      "and answers have not previously been submitted" in {
-        forAll(Gen.oneOf(SubmissionStatus.NotSubmitted, SubmissionStatus.Amending)) {
-          submissionStatus =>
-            beforeEach()
+      "and answers have not previously been submitted" in
+        forAll(Gen.oneOf(SubmissionStatus.NotSubmitted, SubmissionStatus.Amending)) { submissionStatus =>
+          beforeEach()
 
-            val userAnswers = emptyUserAnswers.copy(submissionStatus = submissionStatus)
-            when(mockSessionRepository.get(any())(any())) `thenReturn` Future.successful(Some(userAnswers))
+          val userAnswers = emptyUserAnswers.copy(submissionStatus = submissionStatus)
+          when(mockSessionRepository.get(any())(any())).`thenReturn`(Future.successful(Some(userAnswers)))
 
-            setNoExistingUserAnswers()
+          setNoExistingUserAnswers()
 
-            val request = FakeRequest(POST, movementReferenceNumberRoute)
-              .withFormUrlEncodedBody(("value", mrn.toString))
+          val request = FakeRequest(POST, movementReferenceNumberRoute)
+            .withFormUrlEncodedBody(("value", mrn.toString))
 
-            val result = route(app, request).value
+          val result = route(app, request).value
 
-            status(result) mustEqual SEE_OTHER
-            redirectLocation(result).value mustEqual
-              controllers.identification.routes.DestinationOfficeController.onPageLoad(mrn, CheckMode).url
+          status(result) mustEqual SEE_OTHER
+          redirectLocation(result).value mustEqual
+            controllers.identification.routes.DestinationOfficeController.onPageLoad(mrn, CheckMode).url
 
-            verify(mockSessionRepository).get(eqTo(mrn.toString))(any())
-            verify(mockSessionRepository, never()).put(any())(any())
-            verify(mockSessionRepository, never()).set(any())(any())
-            verify(mockSessionService).set(any(), eqTo(mrn))(any())
+          verify(mockSessionRepository).get(eqTo(mrn.toString))(any())
+          verify(mockSessionRepository, never()).put(any())(any())
+          verify(mockSessionRepository, never()).set(any())(any())
+          verify(mockSessionService).set(any(), eqTo(mrn))(any())
         }
-      }
     }
 
     "must redirect to 'draft no longer available' for a IsTransitionalStateException exception" in {
@@ -323,4 +321,5 @@ class MovementReferenceNumberControllerSpec extends SpecBase with AppWithDefault
       verify(mockSessionRepository, never()).put(any())(any())
     }
   }
+
 }

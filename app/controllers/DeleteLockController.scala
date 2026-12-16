@@ -32,29 +32,25 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class DeleteLockController @Inject() (
-  actions: Actions,
-  cc: MessagesControllerComponents,
-  lockService: LockService,
-  appConfig: FrontendAppConfig
+    actions: Actions,
+    cc: MessagesControllerComponents,
+    lockService: LockService,
+    appConfig: FrontendAppConfig
 )(implicit ec: ExecutionContext)
     extends FrontendController(cc)
     with I18nSupport
     with Logging {
 
   def delete(mrn: MovementReferenceNumber, continue: Option[RedirectUrl]): Action[AnyContent] =
-    actions.requireDataNoLock(mrn).async {
-      implicit request =>
-        val redirectUrlPolicy = AbsoluteWithHostnameFromAllowlist(appConfig.allowedRedirectUrls*) | OnlyRelative
+    actions.requireDataNoLock(mrn).async { implicit request =>
+      val redirectUrlPolicy = AbsoluteWithHostnameFromAllowlist(appConfig.allowedRedirectUrls*) | OnlyRelative
 
-        val url = continue.map(_.get(redirectUrlPolicy).url).getOrElse(appConfig.signOutUrl)
+      val url = continue.map(_.get(redirectUrlPolicy).url).getOrElse(appConfig.signOutUrl)
 
-        lockService.deleteLock(request.userAnswers).map {
-          _ =>
-            Redirect(url)
-        } recover {
-          case NonFatal(exception) =>
-            logger.info(s"Failed to unlock session for MRN $mrn", exception)
-            Redirect(url)
-        }
+      lockService.deleteLock(request.userAnswers).map(_ => Redirect(url)).recover { case NonFatal(exception) =>
+        logger.info(s"Failed to unlock session for MRN $mrn", exception)
+        Redirect(url)
+      }
     }
+
 }

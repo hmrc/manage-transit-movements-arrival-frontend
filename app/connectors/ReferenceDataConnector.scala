@@ -34,13 +34,17 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class ReferenceDataConnector @Inject() (config: FrontendAppConfig, http: HttpClientV2) extends Logging {
 
-  private def get[T](url: URL)(implicit ec: ExecutionContext, hc: HeaderCarrier, reads: HttpReads[Responses[T]]): Future[Responses[T]] =
+  private def get[T](
+      url: URL
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier, reads: HttpReads[Responses[T]]): Future[Responses[T]] =
     http
       .get(url)
       .setHeader(HeaderNames.Accept -> "application/vnd.hmrc.2.0+json")
       .execute[Responses[T]]
 
-  private def getOne[T](url: URL)(implicit ec: ExecutionContext, hc: HeaderCarrier, reads: HttpReads[Responses[T]]): Future[Response[T]] =
+  private def getOne[T](
+      url: URL
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier, reads: HttpReads[Responses[T]]): Future[Response[T]] =
     get[T](url).map(_.map(_.head))
 
   implicit def responseHandlerGeneric[A](implicit reads: Reads[List[A]], order: Order[A]): HttpReads[Responses[A]] =
@@ -61,9 +65,11 @@ class ReferenceDataConnector @Inject() (config: FrontendAppConfig, http: HttpCli
           Left(Exception(s"[ReferenceDataConnector][responseHandlerGeneric] $e - ${response.body}"))
       }
 
-  def getCustomsOfficesForCountry(countryCodes: String*)(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Responses[CustomsOffice]] = {
-    val queryParameters                            = CustomsOffice.queryParameters(Seq("DES"), countryCodes = countryCodes)
-    val url                                        = url"${config.customsReferenceDataUrl}/lists/CustomsOffices?$queryParameters"
+  def getCustomsOfficesForCountry(
+      countryCodes: String*
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Responses[CustomsOffice]] = {
+    val queryParameters = CustomsOffice.queryParameters(Seq("DES"), countryCodes = countryCodes)
+    val url             = url"${config.customsReferenceDataUrl}/lists/CustomsOffices?$queryParameters"
     implicit val reads: Reads[List[CustomsOffice]] = CustomsOffice.listReads
     get[CustomsOffice](url)
   }
@@ -93,9 +99,12 @@ class ReferenceDataConnector @Inject() (config: FrontendAppConfig, http: HttpCli
     getOne[UnLocode](url)
   }
 
-  def getIdentifications()(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Responses[QualifierOfIdentification]] = {
+  def getIdentifications()(
+      implicit ec: ExecutionContext,
+      hc: HeaderCarrier
+  ): Future[Responses[QualifierOfIdentification]] = {
     implicit val reads: Reads[QualifierOfIdentification] = QualifierOfIdentification.reads
-    val url                                              = url"${config.customsReferenceDataUrl}/lists/QualifierOfTheIdentification"
+    val url = url"${config.customsReferenceDataUrl}/lists/QualifierOfTheIdentification"
     get[QualifierOfIdentification](url)
   }
 
@@ -111,17 +120,22 @@ class ReferenceDataConnector @Inject() (config: FrontendAppConfig, http: HttpCli
     get[CountryCode](url)
   }
 
-  def getCountryWithoutZip(country: CountryCode)(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Response[CountryCode]] = {
+  def getCountryWithoutZip(
+      country: CountryCode
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Response[CountryCode]] = {
     implicit val reads: Reads[CountryCode] = CountryCode.reads
     val queryParams                        = CountryCode.queryParams(country.code)
     val url                                = url"${config.customsReferenceDataUrl}/lists/CountryWithoutZip?$queryParams"
     getOne[CountryCode](url)
   }
+
 }
 
 object ReferenceDataConnector {
   type Responses[T] = Either[Exception, NonEmptySet[T]]
   type Response[T]  = Either[Exception, T]
 
-  class NoReferenceDataFoundException(url: String) extends Exception(s"The reference data call was successful but the response body is empty: $url")
+  class NoReferenceDataFoundException(url: String)
+      extends Exception(s"The reference data call was successful but the response body is empty: $url")
+
 }

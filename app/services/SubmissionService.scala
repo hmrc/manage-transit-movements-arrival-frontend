@@ -25,7 +25,7 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class SubmissionService @Inject() (
-  connector: SubmissionConnector
+    connector: SubmissionConnector
 )(implicit ec: ExecutionContext) {
 
   def post(mrn: MovementReferenceNumber)(implicit hc: HeaderCarrier): Future[HttpResponse] =
@@ -35,4 +35,5 @@ class SubmissionService @Inject() (
     implicit val ordering: Ordering[ArrivalMessage] = Ordering.by[ArrivalMessage, LocalDateTime](_.received).reverse
     connector.getMessages(mrn).map(_.messages.sorted)
   }
+
 }

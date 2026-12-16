@@ -106,7 +106,7 @@ class TypeOfLocationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       val userAnswers = emptyUserAnswers
         .setValue(IsSimplifiedProcedurePage, Normal)
@@ -169,4 +169,5 @@ class TypeOfLocationControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad(Some(mrn)).url
     }
   }
+
 }

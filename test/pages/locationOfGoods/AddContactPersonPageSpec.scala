@@ -45,4 +45,5 @@ class AddContactPersonPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

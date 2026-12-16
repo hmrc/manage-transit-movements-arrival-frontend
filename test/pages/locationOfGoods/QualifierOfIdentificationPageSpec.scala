@@ -40,51 +40,51 @@ class QualifierOfIdentificationPageSpec extends PageBehaviours {
 
         val sampleUa = arbitrary[UserAnswers].sample.value
 
-        forAll(arbitrary[QualifierOfIdentification]) {
-          qualifierOfIdentification =>
-            forAll(arbitrary[QualifierOfIdentification].retryUntil(_.qualifier != qualifierOfIdentification.qualifier)) {
-              differentQualifierOfIdentification =>
-                val result = sampleUa
-                  .setValue(QualifierOfIdentificationPage, qualifierOfIdentification)
-                  .setValue(QualifierOfIdentificationDetailsSection, Json.obj("foo" -> "bar"))
-                  .setValue(QualifierOfIdentificationPage, differentQualifierOfIdentification)
+        forAll(arbitrary[QualifierOfIdentification]) { qualifierOfIdentification =>
+          forAll(arbitrary[QualifierOfIdentification].retryUntil(_.qualifier != qualifierOfIdentification.qualifier)) {
+            differentQualifierOfIdentification =>
+              val result = sampleUa
+                .setValue(QualifierOfIdentificationPage, qualifierOfIdentification)
+                .setValue(QualifierOfIdentificationDetailsSection, Json.obj("foo" -> "bar"))
+                .setValue(QualifierOfIdentificationPage, differentQualifierOfIdentification)
 
-                result.get(QualifierOfIdentificationDetailsSection) must not be defined
-            }
+              result.get(QualifierOfIdentificationDetailsSection) must not be defined
+          }
         }
       }
 
-      "must remove contact person when answer is customs office" in {
-        forAll(arbitrary[String], arbitrary[String]) {
-          (name, telephoneNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddContactPersonPage, true)
-              .setValue(ContactPersonNamePage, name)
-              .setValue(ContactPersonTelephonePage, telephoneNumber)
+      "must remove contact person when answer is customs office" in
+        forAll(arbitrary[String], arbitrary[String]) { (name, telephoneNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddContactPersonPage, true)
+            .setValue(ContactPersonNamePage, name)
+            .setValue(ContactPersonTelephonePage, telephoneNumber)
 
-            val result = userAnswers.setValue(QualifierOfIdentificationPage, qualifierOfIdentificationGen(CustomsOfficeCode).sample.value)
+          val result = userAnswers.setValue(
+            QualifierOfIdentificationPage,
+            qualifierOfIdentificationGen(CustomsOfficeCode).sample.value
+          )
 
-            result.get(AddContactPersonPage) must not be defined
-            result.get(ContactPersonSection) must not be defined
+          result.get(AddContactPersonPage) must not be defined
+          result.get(ContactPersonSection) must not be defined
         }
-      }
 
       "must not remove previous answers when given the same answer" in {
 
         val sampleUa = arbitrary[UserAnswers].sample.value
 
-        forAll(arbitrary[QualifierOfIdentification]) {
-          qualifierOfIdentification =>
-            val result = sampleUa
-              .setValue(QualifierOfIdentificationPage, qualifierOfIdentification)
-              .setValue(QualifierOfIdentificationDetailsSection, Json.obj("foo" -> "bar"))
-              .setValue(QualifierOfIdentificationPage, qualifierOfIdentification)
+        forAll(arbitrary[QualifierOfIdentification]) { qualifierOfIdentification =>
+          val result = sampleUa
+            .setValue(QualifierOfIdentificationPage, qualifierOfIdentification)
+            .setValue(QualifierOfIdentificationDetailsSection, Json.obj("foo" -> "bar"))
+            .setValue(QualifierOfIdentificationPage, qualifierOfIdentification)
 
-            result.get(QualifierOfIdentificationDetailsSection) mustBe defined
+          result.get(QualifierOfIdentificationDetailsSection) mustBe defined
         }
       }
 
     }
 
   }
+
 }

@@ -29,8 +29,8 @@ case class ArrivalAnswersViewModel(sections: Seq[Section])
 object ArrivalAnswersViewModel {
 
   class ArrivalAnswersViewModelProvider @Inject() (
-    identificationAnswersViewModelProvider: IdentificationAnswersViewModelProvider,
-    locationOfGoodsAnswersViewModelProvider: LocationOfGoodsAnswersViewModelProvider
+      identificationAnswersViewModelProvider: IdentificationAnswersViewModelProvider,
+      locationOfGoodsAnswersViewModelProvider: LocationOfGoodsAnswersViewModelProvider
   ) {
 
     def apply(userAnswers: UserAnswers)(implicit messages: Messages): ArrivalAnswersViewModel = {
@@ -41,5 +41,7 @@ object ArrivalAnswersViewModel {
           Nil
       )
     }
+
   }
+
 }

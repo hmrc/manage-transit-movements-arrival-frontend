@@ -23,29 +23,29 @@ import models.{MovementReferenceNumber, UserAnswers}
 import pages.identification._
 
 case class IdentificationDomain(
-  mrn: MovementReferenceNumber,
-  destinationOffice: CustomsOffice,
-  procedureType: ProcedureType,
-  identificationNumber: String,
-  authorisationReferenceNumber: Option[String]
+    mrn: MovementReferenceNumber,
+    destinationOffice: CustomsOffice,
+    procedureType: ProcedureType,
+    identificationNumber: String,
+    authorisationReferenceNumber: Option[String]
 ) extends JourneyDomainModel
 
 object IdentificationDomain {
 
   private val mrnReader: Read[MovementReferenceNumber] =
-    UserAnswersReader.success {
-      (ua: UserAnswers) => ua.mrn
-    }
+    UserAnswersReader.success((ua: UserAnswers) => ua.mrn)
 
   implicit val userAnswersReader: Read[IdentificationDomain] =
     (mrnReader, DestinationOfficePage.reader, IsSimplifiedProcedurePage.reader, IdentificationNumberPage.reader)
-      .to {
-        case (mrn, destinationOffice, isSimplified, identificationNumber) =>
-          val authorisationNumberReads: Read[Option[String]] = isSimplified match {
-            case ProcedureType.Normal     => UserAnswersReader.none
-            case ProcedureType.Simplified => AuthorisationReferenceNumberPage.reader.toOption
-          }
+      .to { case (mrn, destinationOffice, isSimplified, identificationNumber) =>
+        val authorisationNumberReads: Read[Option[String]] = isSimplified match {
+          case ProcedureType.Normal     => UserAnswersReader.none
+          case ProcedureType.Simplified => AuthorisationReferenceNumberPage.reader.toOption
+        }
 
-          authorisationNumberReads.map(IdentificationDomain.apply(mrn, destinationOffice, isSimplified, identificationNumber, _))
+        authorisationNumberReads.map(
+          IdentificationDomain.apply(mrn, destinationOffice, isSimplified, identificationNumber, _)
+        )
       }
+
 }

@@ -32,4 +32,5 @@ case object DestinationOfficePage extends QuestionPage[CustomsOffice] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.DestinationOfficeController.onPageLoad(userAnswers.mrn, mode))
+
 }

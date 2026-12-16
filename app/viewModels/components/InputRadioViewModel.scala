@@ -23,18 +23,19 @@ sealed trait InputRadioViewModel
 object InputRadioViewModel {
 
   case class Radio(
-    heading: String,
-    caption: Option[String] = None
+      heading: String,
+      caption: Option[String] = None
   ) extends InputRadioViewModel
 
   case class RadioWithAdditionalHtml(
-    heading: String,
-    caption: Option[String] = None,
-    additionalHtml: Html
+      heading: String,
+      caption: Option[String] = None,
+      additionalHtml: Html
   ) extends InputRadioViewModel
       with AdditionalHtmlViewModel
 
   case class RadioWithLegend(
-    legend: String
+      legend: String
   ) extends InputRadioViewModel
+
 }

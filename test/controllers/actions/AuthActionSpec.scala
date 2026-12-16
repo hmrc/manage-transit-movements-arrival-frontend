@@ -30,7 +30,7 @@ import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core as authClient
 import uk.gov.hmrc.auth.core.*
 import uk.gov.hmrc.auth.core.authorise.Predicate
-import uk.gov.hmrc.auth.core.retrieve.{~, Retrieval}
+import uk.gov.hmrc.auth.core.retrieve.{Retrieval, ~}
 import uk.gov.hmrc.http.HeaderCarrier
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -40,10 +40,7 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
 
   class Harness(authAction: IdentifierAction) {
 
-    def onPageLoad(): Action[AnyContent] = authAction {
-      _ =>
-        Results.Ok
-    }
+    def onPageLoad(): Action[AnyContent] = authAction(_ => Results.Ok)
   }
 
   private val mockAuthConnector: AuthConnector                     = mock[AuthConnector]
@@ -59,7 +56,9 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
     when(mockFrontendAppConfig.loginContinueUrl).thenReturn("http://localhost:10121/manage-transit-movements/arrivals")
     when(mockFrontendAppConfig.enrolmentKey).thenReturn(ENROLMENT_KEY)
     when(mockFrontendAppConfig.enrolmentIdentifierKey).thenReturn(ENROLMENT_ID_KEY)
-    when(mockFrontendAppConfig.eccEnrolmentSplashPage).thenReturn("http://localhost:6750/customs-enrolment-services/ctc/subscribe")
+    when(mockFrontendAppConfig.eccEnrolmentSplashPage).thenReturn(
+      "http://localhost:6750/customs-enrolment-services/ctc/subscribe"
+    )
   }
 
   val ENROLMENT_KEY    = "HMRC-CTC-ORG"
@@ -226,7 +225,12 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
         when(mockAuthConnector.authorise[Enrolments ~ Option[String]](any(), any())(any(), any()))
           .thenReturn(Future.successful(newEnrolmentsWithoutEori ~ Some("testName")))
 
-        val authAction = new AuthenticatedIdentifierAction(mockAuthConnector, mockFrontendAppConfig, bodyParser, mockEnrolmentStoreConnector)
+        val authAction = new AuthenticatedIdentifierAction(
+          mockAuthConnector,
+          mockFrontendAppConfig,
+          bodyParser,
+          mockEnrolmentStoreConnector
+        )
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
@@ -240,15 +244,23 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
       "must redirect to unauthorised page with group access" in {
         when(mockAuthConnector.authorise[Enrolments ~ Option[String]](any(), any())(any(), any()))
           .thenReturn(Future.successful(Enrolments(Set.empty) ~ Some("testName")))
-        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any())).thenReturn(Future.successful(true))
+        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any()))
+          .thenReturn(Future.successful(true))
 
-        val authAction = new AuthenticatedIdentifierAction(mockAuthConnector, mockFrontendAppConfig, bodyParser, mockEnrolmentStoreConnector)
+        val authAction = new AuthenticatedIdentifierAction(
+          mockAuthConnector,
+          mockFrontendAppConfig,
+          bodyParser,
+          mockEnrolmentStoreConnector
+        )
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.UnauthorisedWithGroupAccessController.onPageLoad().url
+        redirectLocation(result).value mustEqual controllers.routes.UnauthorisedWithGroupAccessController
+          .onPageLoad()
+          .url
       }
     }
 
@@ -256,15 +268,23 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
       "must redirect to unauthorised page with group access" in {
         when(mockAuthConnector.authorise[Enrolments ~ Option[String]](any(), any())(any(), any()))
           .thenReturn(Future.successful(Enrolments(Set.empty) ~ Some("testName")))
-        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any())).thenReturn(Future.successful(true))
+        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any()))
+          .thenReturn(Future.successful(true))
 
-        val authAction = new AuthenticatedIdentifierAction(mockAuthConnector, mockFrontendAppConfig, bodyParser, mockEnrolmentStoreConnector)
+        val authAction = new AuthenticatedIdentifierAction(
+          mockAuthConnector,
+          mockFrontendAppConfig,
+          bodyParser,
+          mockEnrolmentStoreConnector
+        )
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
         status(result) mustEqual SEE_OTHER
 
-        redirectLocation(result).value mustEqual controllers.routes.UnauthorisedWithGroupAccessController.onPageLoad().url
+        redirectLocation(result).value mustEqual controllers.routes.UnauthorisedWithGroupAccessController
+          .onPageLoad()
+          .url
       }
     }
 
@@ -272,9 +292,15 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
       "must redirect to unauthorised page without group access" in {
         when(mockAuthConnector.authorise[Enrolments ~ Option[String]](any(), any())(any(), any()))
           .thenReturn(Future.successful(Enrolments(Set.empty) ~ Some("testName")))
-        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any())).thenReturn(Future.successful(false))
+        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any()))
+          .thenReturn(Future.successful(false))
 
-        val authAction = new AuthenticatedIdentifierAction(mockAuthConnector, mockFrontendAppConfig, bodyParser, mockEnrolmentStoreConnector)
+        val authAction = new AuthenticatedIdentifierAction(
+          mockAuthConnector,
+          mockFrontendAppConfig,
+          bodyParser,
+          mockEnrolmentStoreConnector
+        )
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
@@ -288,9 +314,15 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
         when(mockAuthConnector.authorise[Enrolments ~ Option[String]](any(), any())(any(), any()))
           .thenReturn(Future.successful(Enrolments(Set.empty) ~ None))
 
-        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any())).thenReturn(Future.successful(false))
+        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any()))
+          .thenReturn(Future.successful(false))
 
-        val authAction = new AuthenticatedIdentifierAction(mockAuthConnector, mockFrontendAppConfig, bodyParser, mockEnrolmentStoreConnector)
+        val authAction = new AuthenticatedIdentifierAction(
+          mockAuthConnector,
+          mockFrontendAppConfig,
+          bodyParser,
+          mockEnrolmentStoreConnector
+        )
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
@@ -312,7 +344,12 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
         when(mockAuthConnector.authorise[Enrolments ~ Some[String]](any(), any())(any(), any()))
           .thenReturn(Future.successful(newEnrolmentsWithEori ~ Some("testName")))
 
-        val authAction = new AuthenticatedIdentifierAction(mockAuthConnector, mockFrontendAppConfig, bodyParser, mockEnrolmentStoreConnector)
+        val authAction = new AuthenticatedIdentifierAction(
+          mockAuthConnector,
+          mockFrontendAppConfig,
+          bodyParser,
+          mockEnrolmentStoreConnector
+        )
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
@@ -320,6 +357,7 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
       }
     }
   }
+
 }
 
 object AuthActionSpec {
@@ -327,11 +365,16 @@ object AuthActionSpec {
   implicit class RetrievalsUtil[A](val retrieval: A) extends AnyVal {
     def `~`[B](anotherRetrieval: B): A ~ B = authClient.retrieve.~(retrieval, anotherRetrieval)
   }
+
 }
 
 class FakeFailingAuthConnector @Inject() (exceptionToReturn: Throwable) extends AuthConnector {
   val serviceUrl: String = ""
 
-  override def authorise[A](predicate: Predicate, retrieval: Retrieval[A])(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[A] =
+  override def authorise[A](predicate: Predicate, retrieval: Retrieval[A])(
+      implicit hc: HeaderCarrier,
+      ec: ExecutionContext
+  ): Future[A] =
     Future.failed(exceptionToReturn)
+
 }

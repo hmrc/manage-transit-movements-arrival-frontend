@@ -35,15 +35,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class QualifierOfIdentificationController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: ArrivalNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: QualifierOfIdentificationView,
-  service: ReferenceDataDynamicRadioService
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: ArrivalNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: QualifierOfIdentificationView,
+    service: ReferenceDataDynamicRadioService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -54,34 +54,34 @@ class QualifierOfIdentificationController @Inject() (
   def onPageLoad(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(mrn)
     .andThen(getMandatoryPage(TypeOfLocationPage))
-    .async {
-      implicit request =>
-        service.getIdentifications(request.arg).map {
-          qualifiers =>
-            val preparedForm = request.userAnswers.get(QualifierOfIdentificationPage) match {
-              case None        => form(qualifiers)
-              case Some(value) => form(qualifiers).fill(value)
-            }
-            Ok(view(preparedForm, mrn, qualifiers, mode))
+    .async { implicit request =>
+      service.getIdentifications(request.arg).map { qualifiers =>
+        val preparedForm = request.userAnswers.get(QualifierOfIdentificationPage) match {
+          case None        => form(qualifiers)
+          case Some(value) => form(qualifiers).fill(value)
         }
+        Ok(view(preparedForm, mrn, qualifiers, mode))
+      }
     }
 
   def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] = actions
     .requireData(mrn)
     .andThen(getMandatoryPage(TypeOfLocationPage))
-    .async {
-      implicit request =>
-        service.getIdentifications(request.arg).flatMap {
-          qualifiers =>
-            form(qualifiers)
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, qualifiers, mode))),
-                value => {
-                  val navigator: UserAnswersNavigator = navigatorProvider(mode)
-                  QualifierOfIdentificationPage.writeToUserAnswers(value).writeToSession(sessionRepository).navigateWith(navigator)
-                }
-              )
-        }
+    .async { implicit request =>
+      service.getIdentifications(request.arg).flatMap { qualifiers =>
+        form(qualifiers)
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, qualifiers, mode))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode)
+              QualifierOfIdentificationPage
+                .writeToUserAnswers(value)
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
+      }
     }
+
 }

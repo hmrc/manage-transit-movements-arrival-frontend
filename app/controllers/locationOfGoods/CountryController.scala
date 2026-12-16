@@ -33,48 +33,47 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CountryController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: ArrivalNavigatorProvider,
-  actions: Actions,
-  formProvider: CountryFormProvider,
-  service: CountriesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: CountryView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: ArrivalNavigatorProvider,
+    actions: Actions,
+    formProvider: CountryFormProvider,
+    service: CountriesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: CountryView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val prefix: String = "locationOfGoods.country"
 
-  def onPageLoad(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(mrn).async {
-    implicit request =>
-      service.getCountries().map {
-        countryList =>
-          val form = formProvider(prefix, countryList)
-          val preparedForm = request.userAnswers.get(CountryPage) match {
-            case None        => form
-            case Some(value) => form.fill(value)
-          }
+  def onPageLoad(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(mrn).async { implicit request =>
+      service.getCountries().map { countryList =>
+        val form = formProvider(prefix, countryList)
+        val preparedForm = request.userAnswers.get(CountryPage) match {
+          case None        => form
+          case Some(value) => form.fill(value)
+        }
 
-          Ok(view(preparedForm, mrn, countryList.values, mode))
+        Ok(view(preparedForm, mrn, countryList.values, mode))
       }
-  }
+    }
 
-  def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(mrn).async {
-    implicit request =>
-      service.getCountries().flatMap {
-        countryList =>
-          val form = formProvider(prefix, countryList)
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, countryList.values, mode))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode)
-                CountryPage.writeToUserAnswers(value).writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+  def onSubmit(mrn: MovementReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(mrn).async { implicit request =>
+      service.getCountries().flatMap { countryList =>
+        val form = formProvider(prefix, countryList)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, mrn, countryList.values, mode))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode)
+              CountryPage.writeToUserAnswers(value).writeToSession(sessionRepository).navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

@@ -44,9 +44,9 @@ class QualifierOfIdentificationControllerSpec extends SpecBase with AppWithDefau
 
   private val typeOfLocation = arbitrary[TypeOfLocation].sample.value
 
-  private val formProvider                        = new EnumerableFormProvider()
-  private val form                                = formProvider[QualifierOfIdentification]("locationOfGoods.qualifierOfIdentification", qois)
-  private val mode                                = NormalMode
+  private val formProvider = new EnumerableFormProvider()
+  private val form         = formProvider[QualifierOfIdentification]("locationOfGoods.qualifierOfIdentification", qois)
+  private val mode         = NormalMode
   private lazy val qualifierOfIdentificationRoute = routes.QualifierOfIdentificationController.onPageLoad(mrn, mode).url
 
   private lazy val mockService: ReferenceDataDynamicRadioService = mock[ReferenceDataDynamicRadioService]
@@ -110,7 +110,7 @@ class QualifierOfIdentificationControllerSpec extends SpecBase with AppWithDefau
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       val userAnswers = emptyUserAnswers
         .setValue(IsSimplifiedProcedurePage, Simplified)
@@ -136,7 +136,7 @@ class QualifierOfIdentificationControllerSpec extends SpecBase with AppWithDefau
 
       setExistingUserAnswers(userAnswers)
 
-      val request   = FakeRequest(POST, qualifierOfIdentificationRoute).withFormUrlEncodedBody(("value", "invalid value"))
+      val request = FakeRequest(POST, qualifierOfIdentificationRoute).withFormUrlEncodedBody(("value", "invalid value"))
       val boundForm = form.bind(Map("value" -> "invalid value"))
 
       val result = route(app, request).value
@@ -175,4 +175,5 @@ class QualifierOfIdentificationControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad(Some(mrn)).url
     }
   }
+
 }

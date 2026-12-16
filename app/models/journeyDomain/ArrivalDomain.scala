@@ -22,12 +22,13 @@ import models.{Mode, UserAnswers}
 import play.api.mvc.Call
 
 case class ArrivalDomain(
-  identification: IdentificationDomain,
-  locationOfGoods: LocationOfGoodsDomain
+    identification: IdentificationDomain,
+    locationOfGoods: LocationOfGoodsDomain
 ) extends JourneyDomainModel {
 
   override def routeIfCompleted(userAnswers: UserAnswers, mode: Mode, stage: Stage): Option[Call] =
     Some(controllers.routes.CheckArrivalsAnswersController.onPageLoad(userAnswers.mrn))
+
 }
 
 object ArrivalDomain {
@@ -37,4 +38,5 @@ object ArrivalDomain {
       IdentificationDomain.userAnswersReader,
       LocationOfGoodsDomain.userAnswersReader
     ).map(ArrivalDomain.apply)
+
 }

@@ -20,7 +20,7 @@ import cats.Order
 import config.FrontendAppConfig
 import models.Selectable
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Json, OFormat, Reads}
+import play.api.libs.json.{Json, OFormat, Reads, __}
 
 case class Country(code: CountryCode, description: String) extends Selectable {
   override def toString: String = s"$description - ${code.code}"
@@ -30,10 +30,8 @@ case class Country(code: CountryCode, description: String) extends Selectable {
 
 object Country {
 
-  def reads: Reads[Country] = (
-    (__ \ "key").read[CountryCode] and
-      (__ \ "value").read[String]
-  )(Country.apply)
+  def reads: Reads[Country] =
+    (__ \ "key").read[CountryCode].and((__ \ "value").read[String])(Country.apply)
 
   implicit val format: OFormat[Country] = Json.format[Country]
 

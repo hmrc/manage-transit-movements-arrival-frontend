@@ -35,40 +35,37 @@ class LocationOfGoodsDomainSpec extends SpecBase with Generators {
 
   "LocationOfGoodsDomain" - {
 
-    "can be parsed from UserAnswers when procedure type is normal" in {
+    "can be parsed from UserAnswers when procedure type is normal" in
+      forAll(arbitrary[TypeOfLocation]) { typeOfLocation =>
+        val userAnswers = emptyUserAnswers
+          .setValue(IsSimplifiedProcedurePage, ProcedureType.Normal)
+          .setValue(TypeOfLocationPage, typeOfLocation)
+          .setValue(QualifierOfIdentificationPage, qualifierOfIdentificationGen(AddressCode).sample.value)
+          .setValue(CountryPage, country)
+          .setValue(AddressPage, address)
+          .setValue(AddContactPersonPage, false)
 
-      forAll(arbitrary[TypeOfLocation]) {
-        typeOfLocation =>
-          val userAnswers = emptyUserAnswers
-            .setValue(IsSimplifiedProcedurePage, ProcedureType.Normal)
-            .setValue(TypeOfLocationPage, typeOfLocation)
-            .setValue(QualifierOfIdentificationPage, qualifierOfIdentificationGen(AddressCode).sample.value)
-            .setValue(CountryPage, country)
-            .setValue(AddressPage, address)
-            .setValue(AddContactPersonPage, false)
-
-          val expectedResult =
-            LocationOfGoodsDomain(
-              typeOfLocation = Some(typeOfLocation),
-              qualifierOfIdentificationDetails = AddressDomain(
-                country,
-                address,
-                None
-              )
+        val expectedResult =
+          LocationOfGoodsDomain(
+            typeOfLocation = Some(typeOfLocation),
+            qualifierOfIdentificationDetails = AddressDomain(
+              country,
+              address,
+              None
             )
-
-          val result = LocationOfGoodsDomain.userAnswersReader.apply(Nil).run(userAnswers)
-
-          result.value.value mustEqual expectedResult
-          result.value.pages mustEqual Seq(
-            TypeOfLocationPage,
-            QualifierOfIdentificationPage,
-            CountryPage,
-            AddressPage,
-            AddContactPersonPage
           )
+
+        val result = LocationOfGoodsDomain.userAnswersReader.apply(Nil).run(userAnswers)
+
+        result.value.value mustEqual expectedResult
+        result.value.pages mustEqual Seq(
+          TypeOfLocationPage,
+          QualifierOfIdentificationPage,
+          CountryPage,
+          AddressPage,
+          AddContactPersonPage
+        )
       }
-    }
 
     "can be parsed from UserAnswers when procedure type is simplified" in {
 
@@ -113,13 +110,12 @@ class LocationOfGoodsDomainSpec extends SpecBase with Generators {
           .setValue(AddressPage, address)
           .setValue(AddContactPersonPage, false)
 
-        mandatoryPages.map {
-          mandatoryPage =>
-            val updatedUserAnswers = userAnswers.removeValue(mandatoryPage)
+        mandatoryPages.map { mandatoryPage =>
+          val updatedUserAnswers = userAnswers.removeValue(mandatoryPage)
 
-            val result = LocationOfGoodsDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
+          val result = LocationOfGoodsDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
 
-            result.left.value.page mustEqual mandatoryPage
+          result.left.value.page mustEqual mandatoryPage
         }
       }
 
@@ -134,15 +130,15 @@ class LocationOfGoodsDomainSpec extends SpecBase with Generators {
           .setValue(AuthorisationNumberPage, authorisationReference)
           .setValue(AddContactPersonPage, false)
 
-        mandatoryPages.map {
-          mandatoryPage =>
-            val updatedUserAnswers = userAnswers.removeValue(mandatoryPage)
+        mandatoryPages.map { mandatoryPage =>
+          val updatedUserAnswers = userAnswers.removeValue(mandatoryPage)
 
-            val result = LocationOfGoodsDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
+          val result = LocationOfGoodsDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
 
-            result.left.value.page mustEqual mandatoryPage
+          result.left.value.page mustEqual mandatoryPage
         }
       }
     }
   }
+
 }

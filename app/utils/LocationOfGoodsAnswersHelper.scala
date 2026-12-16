@@ -23,8 +23,8 @@ import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 
 class LocationOfGoodsAnswersHelper(
-  userAnswers: UserAnswers,
-  mode: Mode
+    userAnswers: UserAnswers,
+    mode: Mode
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers, mode) {
 
@@ -117,8 +117,9 @@ class LocationOfGoodsAnswersHelper(
 object LocationOfGoodsAnswersHelper {
 
   def apply(
-    userAnswers: UserAnswers,
-    mode: Mode
+      userAnswers: UserAnswers,
+      mode: Mode
   )(implicit messages: Messages): LocationOfGoodsAnswersHelper =
     new LocationOfGoodsAnswersHelper(userAnswers, mode)
+
 }

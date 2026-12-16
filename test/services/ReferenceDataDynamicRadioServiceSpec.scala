@@ -31,16 +31,20 @@ import scala.concurrent.Future
 
 class ReferenceDataDynamicRadioServiceSpec extends SpecBase with BeforeAndAfterEach {
 
-  private val mockRefDataConnector: ReferenceDataConnector       = mock[ReferenceDataConnector]
-  private val service                                            = new ReferenceDataDynamicRadioService(mockRefDataConnector)
-  private val unlocode: QualifierOfIdentification                = QualifierOfIdentification("U", "UN/LOCODE")
-  private val customsOfficeIdentifier: QualifierOfIdentification = QualifierOfIdentification("V", "Customs office identifier")
-  private val coordinates: QualifierOfIdentification             = QualifierOfIdentification("W", "GPS coordinates")
-  private val eoriNumberIdentifier: QualifierOfIdentification    = QualifierOfIdentification("X", "EORI number")
-  private val authNumber: QualifierOfIdentification              = QualifierOfIdentification("Y", "Authorisation number")
-  private val address: QualifierOfIdentification                 = QualifierOfIdentification("Z", "Free text")
+  private val mockRefDataConnector: ReferenceDataConnector = mock[ReferenceDataConnector]
+  private val service                                      = new ReferenceDataDynamicRadioService(mockRefDataConnector)
+  private val unlocode: QualifierOfIdentification          = QualifierOfIdentification("U", "UN/LOCODE")
 
-  private val ids = NonEmptySet.of(unlocode, customsOfficeIdentifier, coordinates, eoriNumberIdentifier, authNumber, address)
+  private val customsOfficeIdentifier: QualifierOfIdentification =
+    QualifierOfIdentification("V", "Customs office identifier")
+
+  private val coordinates: QualifierOfIdentification          = QualifierOfIdentification("W", "GPS coordinates")
+  private val eoriNumberIdentifier: QualifierOfIdentification = QualifierOfIdentification("X", "EORI number")
+  private val authNumber: QualifierOfIdentification           = QualifierOfIdentification("Y", "Authorisation number")
+  private val address: QualifierOfIdentification              = QualifierOfIdentification("Z", "Free text")
+
+  private val ids =
+    NonEmptySet.of(unlocode, customsOfficeIdentifier, coordinates, eoriNumberIdentifier, authNumber, address)
 
   override def beforeEach(): Unit = {
     reset(mockRefDataConnector)
@@ -99,7 +103,11 @@ class ReferenceDataDynamicRadioServiceSpec extends SpecBase with BeforeAndAfterE
           when(mockRefDataConnector.getIdentifications()(any(), any()))
             .thenReturn(Future.successful(Right(ids)))
 
-          service.getIdentifications(TypeOfLocation(Other, "test")).futureValue mustEqual Seq(unlocode, coordinates, address)
+          service.getIdentifications(TypeOfLocation(Other, "test")).futureValue mustEqual Seq(
+            unlocode,
+            coordinates,
+            address
+          )
 
           verify(mockRefDataConnector).getIdentifications()(any(), any())
         }
@@ -107,4 +115,5 @@ class ReferenceDataDynamicRadioServiceSpec extends SpecBase with BeforeAndAfterE
     }
 
   }
+
 }

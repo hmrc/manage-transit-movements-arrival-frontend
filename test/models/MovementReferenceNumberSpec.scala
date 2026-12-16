@@ -38,21 +38,13 @@ class MovementReferenceNumberSpec extends SpecBase with Generators {
       result.value mustEqual mrn.value
     }
 
-    "must deserialise" in {
-
-      forAll(arbitrary[MovementReferenceNumber]) {
-        mrn =>
-          JsString(mrn.toString).as[MovementReferenceNumber] mustEqual mrn
+    "must deserialise" in
+      forAll(arbitrary[MovementReferenceNumber]) { mrn =>
+        JsString(mrn.toString).as[MovementReferenceNumber] mustEqual mrn
       }
-    }
 
-    "must serialise" in {
-
-      forAll(arbitrary[MovementReferenceNumber]) {
-        mrn =>
-          Json.toJson(mrn) mustEqual JsString(mrn.toString)
-      }
-    }
+    "must serialise" in
+      forAll(arbitrary[MovementReferenceNumber])(mrn => Json.toJson(mrn) mustEqual JsString(mrn.toString))
 
     "must fail to bind from a string that isn't 18 characters long" in {
 
@@ -61,10 +53,7 @@ class MovementReferenceNumberSpec extends SpecBase with Generators {
         value  <- Gen.pick(digits, ('A' to 'Z') ++ ('0' to '9'))
       } yield value.mkString
 
-      forAll(gen) {
-        invalidMrn =>
-          MovementReferenceNumber(invalidMrn) must not be defined
-      }
+      forAll(gen)(invalidMrn => MovementReferenceNumber(invalidMrn) must not be defined)
     }
 
     "must fail to bind from a string that has any characters which aren't upper case or digits" in {
@@ -75,58 +64,45 @@ class MovementReferenceNumberSpec extends SpecBase with Generators {
         character <- arbitrary[Char]
       } yield (mrn, index, character)
 
-      forAll(gen) {
-        case (mrn, index, character) =>
-          val validCharacters = "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+      forAll(gen) { case (mrn, index, character) =>
+        val validCharacters = "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-          whenever(!validCharacters.contains(character)) {
+        whenever(!validCharacters.contains(character)) {
 
-            val invalidMrn = mrn.toString.updated(index, character)
-
-            MovementReferenceNumber(invalidMrn) must not be defined
-          }
-      }
-    }
-
-    "must fail to bind from a string that does not have a digit as the first characters" in {
-
-      forAll(arbitrary[MovementReferenceNumber], Gen.alphaUpperChar) {
-        (mrn, upperCaseChar) =>
-          val invalidMrn = mrn.toString.updated(0, upperCaseChar)
+          val invalidMrn = mrn.toString.updated(index, character)
 
           MovementReferenceNumber(invalidMrn) must not be defined
+        }
       }
     }
 
-    "must fail to bind from a string that does not have a digit as the second characters" in {
+    "must fail to bind from a string that does not have a digit as the first characters" in
+      forAll(arbitrary[MovementReferenceNumber], Gen.alphaUpperChar) { (mrn, upperCaseChar) =>
+        val invalidMrn = mrn.toString.updated(0, upperCaseChar)
 
-      forAll(arbitrary[MovementReferenceNumber], Gen.alphaUpperChar) {
-        (mrn, upperCaseChar) =>
-          val invalidMrn = mrn.toString.updated(1, upperCaseChar)
-
-          MovementReferenceNumber(invalidMrn) must not be defined
+        MovementReferenceNumber(invalidMrn) must not be defined
       }
-    }
 
-    "must fail to bind a string that does not have an upper case character as the third character" in {
+    "must fail to bind from a string that does not have a digit as the second characters" in
+      forAll(arbitrary[MovementReferenceNumber], Gen.alphaUpperChar) { (mrn, upperCaseChar) =>
+        val invalidMrn = mrn.toString.updated(1, upperCaseChar)
 
-      forAll(arbitrary[MovementReferenceNumber], Gen.numChar) {
-        (mrn, digit) =>
-          val invalidMrn = mrn.toString.updated(2, digit)
-
-          MovementReferenceNumber(invalidMrn) must not be defined
+        MovementReferenceNumber(invalidMrn) must not be defined
       }
-    }
 
-    "must fail to bind a string that does not have an upper case character as the fourth character" in {
+    "must fail to bind a string that does not have an upper case character as the third character" in
+      forAll(arbitrary[MovementReferenceNumber], Gen.numChar) { (mrn, digit) =>
+        val invalidMrn = mrn.toString.updated(2, digit)
 
-      forAll(arbitrary[MovementReferenceNumber], Gen.numChar) {
-        (mrn, digit) =>
-          val invalidMrn = mrn.toString.updated(3, digit)
-
-          MovementReferenceNumber(invalidMrn) must not be defined
+        MovementReferenceNumber(invalidMrn) must not be defined
       }
-    }
+
+    "must fail to bind a string that does not have an upper case character as the fourth character" in
+      forAll(arbitrary[MovementReferenceNumber], Gen.numChar) { (mrn, digit) =>
+        val invalidMrn = mrn.toString.updated(3, digit)
+
+        MovementReferenceNumber(invalidMrn) must not be defined
+      }
 
     "must build from a valid MRN" - {
 
@@ -141,13 +117,8 @@ class MovementReferenceNumberSpec extends SpecBase with Generators {
       }
     }
 
-    "must treat .apply and .toString as dual" in {
-
-      forAll(arbitrary[MovementReferenceNumber]) {
-        mrn =>
-          mrn.value mustEqual mrn.toString
-      }
-    }
+    "must treat .apply and .toString as dual" in
+      forAll(arbitrary[MovementReferenceNumber])(mrn => mrn.value mustEqual mrn.toString)
 
     "must fail to bind from inputs with invalid check characters" in {
 
@@ -155,15 +126,15 @@ class MovementReferenceNumberSpec extends SpecBase with Generators {
 
       val gen = for {
         mrn               <- arbitrary[MovementReferenceNumber].map(_.toString)
-        invalidCheckDigit <- Gen.alphaChar suchThat (_ != mrn(checkDigitPosition))
+        invalidCheckDigit <- Gen.alphaChar.suchThat(_ != mrn(checkDigitPosition))
       } yield (mrn, invalidCheckDigit)
 
-      forAll(gen) {
-        case (mrn, invalidCheckDigit) =>
-          val invalidMrn = mrn.updated(checkDigitPosition, invalidCheckDigit)
+      forAll(gen) { case (mrn, invalidCheckDigit) =>
+        val invalidMrn = mrn.updated(checkDigitPosition, invalidCheckDigit)
 
-          MovementReferenceNumber(invalidMrn) must not be defined
+        MovementReferenceNumber(invalidMrn) must not be defined
       }
     }
   }
+
 }

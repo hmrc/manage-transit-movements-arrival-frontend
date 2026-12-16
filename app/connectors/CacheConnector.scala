@@ -32,8 +32,8 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CacheConnector @Inject() (
-  config: FrontendAppConfig,
-  http: HttpClientV2
+    config: FrontendAppConfig,
+    http: HttpClientV2
 )(implicit ec: ExecutionContext)
     extends Logging {
 
@@ -106,5 +106,8 @@ class CacheConnector @Inject() (
 }
 
 object CacheConnector {
-  class IsTransitionalStateException(mrn: String) extends Exception(s"The Transitional state did not align with saved user answers for MRN $mrn")
+
+  class IsTransitionalStateException(mrn: String)
+      extends Exception(s"The Transitional state did not align with saved user answers for MRN $mrn")
+
 }

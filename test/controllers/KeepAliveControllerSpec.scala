@@ -20,7 +20,7 @@ import base.{AppWithDefaultMockFixtures, SpecBase}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{never, times, verify, when}
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{route, status, GET, _}
+import play.api.test.Helpers.{GET, route, status, _}
 
 import scala.concurrent.Future
 
@@ -48,4 +48,5 @@ class KeepAliveControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
       verify(mockSessionRepository, never()).get(any())(any())
     }
   }
+
 }

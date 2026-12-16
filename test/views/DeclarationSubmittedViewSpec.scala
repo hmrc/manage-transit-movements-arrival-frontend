@@ -40,28 +40,34 @@ class DeclarationSubmittedViewSpec extends PanelViewBehaviours {
   override def view: HtmlFormat.Appendable =
     injector.instanceOf[DeclarationSubmittedView].apply(mrn, oneOfOffices)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithoutBackLink()
+  behave.like(pageWithoutBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithPanel(
-    body = s"for Movement Reference Number (MRN) $mrn"
+  behave.like(
+    pageWithPanel(
+      body = s"for Movement Reference Number (MRN) $mrn"
+    )
   )
 
-  behave like pageWithContent("h2", "What happens next")
+  behave.like(pageWithContent("h2", "What happens next"))
 
-  behave like pageWithLink(
-    id = "manage-transit-movements",
-    expectedText = "Check the status of arrival notifications",
-    expectedHref = "http://localhost:9485/manage-transit-movements/view-arrival-notifications"
+  behave.like(
+    pageWithLink(
+      id = "manage-transit-movements",
+      expectedText = "Check the status of arrival notifications",
+      expectedHref = "http://localhost:9485/manage-transit-movements/view-arrival-notifications"
+    )
   )
 
-  behave like pageWithLink(
-    id = "new-arrival",
-    expectedText = "Make another arrival notification",
-    expectedHref = "/manage-transit-movements/arrivals"
+  behave.like(
+    pageWithLink(
+      id = "new-arrival",
+      expectedText = "Make another arrival notification",
+      expectedHref = "/manage-transit-movements/arrivals"
+    )
   )
 
   "Customs office with telephone" - {
@@ -69,10 +75,12 @@ class DeclarationSubmittedViewSpec extends PanelViewBehaviours {
 
     val doc = parseView(view)
 
-    behave like pageWithContent(
-      doc,
-      "p",
-      s"If the goods are not released when expected or you have another problem, contact Customs at Test on +44 7760663422."
+    behave.like(
+      pageWithContent(
+        doc,
+        "p",
+        s"If the goods are not released when expected or you have another problem, contact Customs at Test on +44 7760663422."
+      )
     )
 
   }
@@ -82,20 +90,24 @@ class DeclarationSubmittedViewSpec extends PanelViewBehaviours {
 
     val doc = parseView(view)
 
-    behave like pageWithContent(
-      doc,
-      "p",
-      s"If the goods are not released when expected or you have another problem, contact Customs at Test."
+    behave.like(
+      pageWithContent(
+        doc,
+        "p",
+        s"If the goods are not released when expected or you have another problem, contact Customs at Test."
+      )
     )
 
   }
 
-  behave like pageWithContent("h2", "Before you go")
+  behave.like(pageWithContent("h2", "Before you go"))
 
-  behave like pageWithLink(
-    "feedback",
-    "Take a short survey",
-    "http://localhost:9514/feedback/manage-transit-movements"
+  behave.like(
+    pageWithLink(
+      "feedback",
+      "Take a short survey",
+      "http://localhost:9514/feedback/manage-transit-movements"
+    )
   )
 
 }

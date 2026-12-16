@@ -28,9 +28,8 @@ trait CoordinatesViewBehaviours extends QuestionViewBehaviours[Coordinates] {
       "when rendered" - {
 
         for (field <- fields) {
-          s"must contain an input for $field" in {
+          s"must contain an input for $field" in
             assertRenderedById(doc, field)
-          }
 
           s"must contain a label for the field '$field'" in {
             val labels = doc.getElementsByAttributeValue("for", field)
@@ -39,13 +38,13 @@ trait CoordinatesViewBehaviours extends QuestionViewBehaviours[Coordinates] {
           }
         }
 
-        behave like pageWithoutErrorSummary()
+        behave.like(pageWithoutErrorSummary())
       }
 
       for (field <- fields)
         s"when rendered with an error for field '$field'" - {
 
-          behave like pageWithErrorSummary(field)
+          behave.like(pageWithErrorSummary(field))
 
           s"must show an error in the label for field '$field'" in {
             val formGroupError = getElementByClass(docWithError(field), "govuk-form-group--error")
@@ -54,4 +53,5 @@ trait CoordinatesViewBehaviours extends QuestionViewBehaviours[Coordinates] {
           }
         }
     }
+
 }

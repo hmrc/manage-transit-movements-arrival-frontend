@@ -33,46 +33,44 @@ import views.html.CheckArrivalsAnswersView
 import scala.concurrent.{ExecutionContext, Future}
 
 class CheckArrivalsAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: CheckArrivalsAnswersView,
-  viewModelProvider: ArrivalAnswersViewModelProvider,
-  submissionService: SubmissionService,
-  sessionService: SessionService
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: CheckArrivalsAnswersView,
+    viewModelProvider: ArrivalAnswersViewModelProvider,
+    submissionService: SubmissionService,
+    sessionService: SessionService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with Logging
     with I18nSupport {
 
-  def onPageLoad(mrn: MovementReferenceNumber): Action[AnyContent] = actions.requireData(mrn) {
-    implicit request =>
-      val sections = viewModelProvider(request.userAnswers).sections
-      Ok(view(mrn, sections))
+  def onPageLoad(mrn: MovementReferenceNumber): Action[AnyContent] = actions.requireData(mrn) { implicit request =>
+    val sections = viewModelProvider(request.userAnswers).sections
+    Ok(view(mrn, sections))
   }
 
   def onSubmit(mrn: MovementReferenceNumber): Action[AnyContent] = actions
     .requireData(mrn)
-    .async {
-      implicit request =>
-        ArrivalDomain.userAnswersReader.apply(Nil).run(request.userAnswers) match {
-          case Right(_) =>
-            submissionService
-              .post(mrn)
-              .map {
-                case response if is2xx(response.status) =>
-                  Redirect(controllers.routes.DeclarationSubmittedController.onPageLoad(mrn))
-                case e =>
-                  logger.warn(s"CheckArrivalsAnswersController:onSubmit:$mrn: ${e.status}")
-                  Redirect(routes.ErrorController.technicalDifficulties())
-              }
-              .map(sessionService.remove(_))
-          case Left(value) =>
-            logger.warn(s"CheckArrivalsAnswersController:onSubmit:$mrn: Answers incomplete. Redirecting.")
-            Future.successful {
-              Redirect(UserAnswersNavigator.nextPage(value.page.route(request.userAnswers, NormalMode)))
+    .async { implicit request =>
+      ArrivalDomain.userAnswersReader.apply(Nil).run(request.userAnswers) match {
+        case Right(_) =>
+          submissionService
+            .post(mrn)
+            .map {
+              case response if is2xx(response.status) =>
+                Redirect(controllers.routes.DeclarationSubmittedController.onPageLoad(mrn))
+              case e =>
+                logger.warn(s"CheckArrivalsAnswersController:onSubmit:$mrn: ${e.status}")
+                Redirect(routes.ErrorController.technicalDifficulties())
             }
-        }
+            .map(sessionService.remove(_))
+        case Left(value) =>
+          logger.warn(s"CheckArrivalsAnswersController:onSubmit:$mrn: Answers incomplete. Redirecting.")
+          Future.successful {
+            Redirect(UserAnswersNavigator.nextPage(value.page.route(request.userAnswers, NormalMode)))
+          }
+      }
     }
 
 }

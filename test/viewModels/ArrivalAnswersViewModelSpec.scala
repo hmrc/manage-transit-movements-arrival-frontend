@@ -26,15 +26,14 @@ class ArrivalAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtur
   val identificationProvider = new IdentificationAnswersViewModel.IdentificationAnswersViewModelProvider()
   val locationProvider       = new LocationOfGoodsAnswersViewModel.LocationOfGoodsAnswersViewModelProvider()
 
-  "must return 2 sections" in {
-    forAll(arbitraryArrivalAnswers(emptyUserAnswers)) {
-      userAnswers =>
-        val viewModelProvider = new ArrivalAnswersViewModel.ArrivalAnswersViewModelProvider(
-          identificationProvider,
-          locationProvider
-        )
-        val sections = viewModelProvider.apply(userAnswers).sections
-        sections.size mustEqual 2
+  "must return 2 sections" in
+    forAll(arbitraryArrivalAnswers(emptyUserAnswers)) { userAnswers =>
+      val viewModelProvider = new ArrivalAnswersViewModel.ArrivalAnswersViewModelProvider(
+        identificationProvider,
+        locationProvider
+      )
+      val sections = viewModelProvider.apply(userAnswers).sections
+      sections.size mustEqual 2
     }
-  }
+
 }

@@ -29,4 +29,5 @@ class CustomsOfficePageSpec extends PageBehaviours {
 
     beRemovable[CustomsOffice](CustomsOfficePage)
   }
+
 }

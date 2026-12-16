@@ -265,13 +265,12 @@ class QualifierOfIdentificationDomainSpec extends SpecBase with Generators {
           .setValue(ContactPersonNamePage, name)
           .setValue(ContactPersonTelephonePage, tel)
 
-        mandatoryPages.map {
-          page =>
-            val updatedUserAnswers = userAnswers.removeValue(page)
+        mandatoryPages.map { page =>
+          val updatedUserAnswers = userAnswers.removeValue(page)
 
-            val result = AddressDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
+          val result = AddressDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
 
-            result.left.value.page mustEqual page
+          result.left.value.page mustEqual page
         }
       }
     }
@@ -338,13 +337,12 @@ class QualifierOfIdentificationDomainSpec extends SpecBase with Generators {
           .setValue(ContactPersonNamePage, name)
           .setValue(ContactPersonTelephonePage, tel)
 
-        mandatoryPages.map {
-          page =>
-            val updatedUserAnswers = userAnswers.removeValue(page)
+        mandatoryPages.map { page =>
+          val updatedUserAnswers = userAnswers.removeValue(page)
 
-            val result = EoriNumberDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
+          val result = EoriNumberDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
 
-            result.left.value.page mustEqual page
+          result.left.value.page mustEqual page
         }
       }
     }
@@ -412,13 +410,12 @@ class QualifierOfIdentificationDomainSpec extends SpecBase with Generators {
             .setValue(ContactPersonNamePage, name)
             .setValue(ContactPersonTelephonePage, tel)
 
-          mandatoryPages.map {
-            page =>
-              val updatedUserAnswers = userAnswers.removeValue(page)
+          mandatoryPages.map { page =>
+            val updatedUserAnswers = userAnswers.removeValue(page)
 
-              val result = AuthorisationNumberDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
+            val result = AuthorisationNumberDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
 
-              result.left.value.page mustEqual page
+            result.left.value.page mustEqual page
           }
         }
       }
@@ -485,13 +482,12 @@ class QualifierOfIdentificationDomainSpec extends SpecBase with Generators {
             .setValue(ContactPersonNamePage, name)
             .setValue(ContactPersonTelephonePage, tel)
 
-          mandatoryPages.map {
-            page =>
-              val updatedUserAnswers = userAnswers.removeValue(page)
+          mandatoryPages.map { page =>
+            val updatedUserAnswers = userAnswers.removeValue(page)
 
-              val result = CoordinatesDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
+            val result = CoordinatesDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
 
-              result.left.value.page mustEqual page
+            result.left.value.page mustEqual page
           }
         }
       }
@@ -590,16 +586,16 @@ class QualifierOfIdentificationDomainSpec extends SpecBase with Generators {
             .setValue(ContactPersonNamePage, name)
             .setValue(ContactPersonTelephonePage, tel)
 
-          mandatoryPages.map {
-            page =>
-              val updatedUserAnswers = userAnswers.removeValue(page)
+          mandatoryPages.map { page =>
+            val updatedUserAnswers = userAnswers.removeValue(page)
 
-              val result = UnlocodeDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
+            val result = UnlocodeDomain.userAnswersReader.apply(Nil).run(updatedUserAnswers)
 
-              result.left.value.page mustEqual page
+            result.left.value.page mustEqual page
           }
         }
       }
     }
   }
+
 }

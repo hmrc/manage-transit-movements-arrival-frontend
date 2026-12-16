@@ -45,15 +45,15 @@ class QualifierOfIdentificationViewSpec extends RadioViewBehaviours[QualifierOfI
     QualifierOfIdentification("Z", "Free text")
   )
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Arrivals - Location of goods")
+  behave.like(pageWithSectionCaption("Arrivals - Location of goods"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

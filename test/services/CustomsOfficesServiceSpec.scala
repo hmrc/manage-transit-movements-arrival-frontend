@@ -41,7 +41,8 @@ class CustomsOfficesServiceSpec extends SpecBase {
 
   private val countriesOfDestination: Seq[String] = Seq("GB", "XI")
 
-  val customsOffices: NonEmptySet[CustomsOffice] = NonEmptySet.of(gbCustomsOffice1, gbCustomsOffice2, xiCustomsOffice1, xiCustomsOffice2)
+  val customsOffices: NonEmptySet[CustomsOffice] =
+    NonEmptySet.of(gbCustomsOffice1, gbCustomsOffice2, xiCustomsOffice1, xiCustomsOffice2)
 
   private val service = new CustomsOfficesService(mockRefDataConnector, mockFrontendAppConfig)
 
@@ -63,4 +64,5 @@ class CustomsOfficesServiceSpec extends SpecBase {
     }
 
   }
+
 }

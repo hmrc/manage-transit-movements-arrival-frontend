@@ -84,4 +84,5 @@ class ArrivalDomainSpec extends SpecBase with Generators {
       )
     }
   }
+
 }

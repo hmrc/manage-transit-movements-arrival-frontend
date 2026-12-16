@@ -29,8 +29,8 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class SubmissionConnector @Inject() (
-  config: FrontendAppConfig,
-  http: HttpClientV2
+    config: FrontendAppConfig,
+    http: HttpClientV2
 )(implicit ec: ExecutionContext)
     extends Logging {
 
@@ -52,4 +52,5 @@ class SubmissionConnector @Inject() (
       .setHeader("API-Version" -> config.apiVersion)
       .execute[ArrivalMessages]
   }
+
 }

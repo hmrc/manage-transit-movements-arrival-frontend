@@ -38,48 +38,45 @@ package object controllers {
   implicit class SettableOps[A](page: QuestionPage[A]) {
 
     def writeToUserAnswers(value: A)(implicit writes: Writes[A], reads: Reads[A]): UserAnswersWriter[Write[A]] =
-      ReaderT[EitherType, UserAnswers, Write[A]](
-        userAnswers =>
-          userAnswers.set[A](page, value) match {
-            case Success(value)     => Right((page, value))
-            case Failure(exception) => Left(WriterError(page, Some(s"Failed to write $value to page $page with exception: ${exception.toString}")))
-          }
+      ReaderT[EitherType, UserAnswers, Write[A]](userAnswers =>
+        userAnswers.set[A](page, value) match {
+          case Success(value) => Right((page, value))
+          case Failure(exception) =>
+            Left(WriterError(page, Some(s"Failed to write $value to page $page with exception: ${exception.toString}")))
+        }
       )
+
   }
 
   implicit class SettableOpsRunner[A](userAnswersWriter: UserAnswersWriter[Write[A]]) {
 
     def writeToSession(
-      userAnswers: UserAnswers,
-      sessionRepository: SessionRepository
+        userAnswers: UserAnswers,
+        sessionRepository: SessionRepository
     )(implicit executionContext: ExecutionContext, hc: HeaderCarrier): Future[Write[A]] =
       userAnswersWriter.run(userAnswers) match {
         case Left(opsError) => Future.failed(new Exception(s"${opsError.toString}"))
         case Right(value) =>
           sessionRepository
             .set(value._2)
-            .map(
-              _ => value
-            )
+            .map(_ => value)
       }
 
-    def writeToSession(sessionRepository: SessionRepository)(implicit
-      dataRequest: MandatoryDataRequest[?],
-      ex: ExecutionContext,
-      hc: HeaderCarrier
-    ): Future[Write[A]] = writeToSession(dataRequest.userAnswers, sessionRepository)
+    def writeToSession(
+        sessionRepository: SessionRepository
+    )(implicit dataRequest: MandatoryDataRequest[?], ex: ExecutionContext, hc: HeaderCarrier): Future[Write[A]] =
+      writeToSession(dataRequest.userAnswers, sessionRepository)
+
   }
 
   implicit class NavigatorOps[A](write: Future[Write[A]]) {
 
     def navigateWith(navigator: Navigator)(implicit executionContext: ExecutionContext): Future[Result] =
-      navigate {
-        case (page, userAnswers) => navigator.nextPage(userAnswers, Some(page))
-      }
+      navigate { case (page, userAnswers) => navigator.nextPage(userAnswers, Some(page)) }
 
     private def navigate(result: Write[A] => Call)(implicit executionContext: ExecutionContext): Future[Result] =
-      write.map {
-        w => Redirect(result(w))
-      }
+      write.map(w => Redirect(result(w)))
+
   }
+
 }

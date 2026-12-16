@@ -27,4 +27,5 @@ object ContactPersonDomain {
     ContactPersonNamePage.reader,
     ContactPersonTelephonePage.reader
   ).map(ContactPersonDomain.apply)
+
 }

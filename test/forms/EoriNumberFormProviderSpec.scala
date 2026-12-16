@@ -37,24 +37,30 @@ class EoriNumberFormProviderSpec extends StringFieldBehaviours with FieldBehavio
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form = form,
-      fieldName = fieldName,
-      validDataGenerator = stringsWithMaxLength(maxEoriNumberLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form = form,
+        fieldName = fieldName,
+        validDataGenerator = stringsWithMaxLength(maxEoriNumberLength)
+      )
     )
 
-    behave like mandatoryField(
-      form = form,
-      fieldName = fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form = form,
+        fieldName = fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldThatDoesNotBindInvalidData(
-      form = form,
-      fieldName = fieldName,
-      regex = alphaNumericRegex.regex,
-      gen = stringsWithLength(maxEoriNumberLength, arbitrary[Char]),
-      invalidKey = invalidCharactersKey
+    behave.like(
+      fieldThatDoesNotBindInvalidData(
+        form = form,
+        fieldName = fieldName,
+        regex = alphaNumericRegex.regex,
+        gen = stringsWithLength(maxEoriNumberLength, arbitrary[Char]),
+        invalidKey = invalidCharactersKey
+      )
     )
 
     "must not bind strings with correct prefix and suffix but over max length" in {
@@ -64,10 +70,9 @@ class EoriNumberFormProviderSpec extends StringFieldBehaviours with FieldBehavio
         eori <- stringsLongerThan(maxEoriNumberLength, Gen.alphaNumChar)
       } yield eori
 
-      forAll(gen) {
-        invalidString =>
-          val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
-          result.errors must contain(expectedError)
+      forAll(gen) { invalidString =>
+        val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
+        result.errors must contain(expectedError)
       }
     }
 
@@ -78,4 +83,5 @@ class EoriNumberFormProviderSpec extends StringFieldBehaviours with FieldBehavio
     }
 
   }
+
 }

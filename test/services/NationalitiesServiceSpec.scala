@@ -57,4 +57,5 @@ class NationalitiesServiceSpec extends SpecBase with BeforeAndAfterEach {
       }
     }
   }
+
 }

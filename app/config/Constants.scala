@@ -36,4 +36,5 @@ object Constants {
     lazy val ApprovedPlace      = "C"
     lazy val Other              = "D"
   }
+
 }

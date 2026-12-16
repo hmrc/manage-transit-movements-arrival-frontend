@@ -48,4 +48,5 @@ case object IsSimplifiedProcedurePage extends QuestionPage[ProcedureType] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.IsSimplifiedProcedureController.onPageLoad(userAnswers.mrn, mode))
+
 }

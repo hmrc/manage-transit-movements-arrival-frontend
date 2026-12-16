@@ -30,14 +30,12 @@ class ArrivalNavigatorSpec extends SpecBase with Generators {
       val navigator         = navigatorProvider.apply(NormalMode)
 
       "when answers complete" - {
-        "must redirect to check your answers" in {
-          forAll(arbitraryArrivalAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.routes.CheckArrivalsAnswersController.onPageLoad(answers.mrn))
+        "must redirect to check your answers" in
+          forAll(arbitraryArrivalAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.routes.CheckArrivalsAnswersController.onPageLoad(answers.mrn))
           }
-        }
       }
     }
 
@@ -47,15 +45,14 @@ class ArrivalNavigatorSpec extends SpecBase with Generators {
       val navigator         = navigatorProvider.apply(CheckMode)
 
       "when answers complete" - {
-        "must redirect to check your answers" in {
-          forAll(arbitraryArrivalAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.routes.CheckArrivalsAnswersController.onPageLoad(answers.mrn))
+        "must redirect to check your answers" in
+          forAll(arbitraryArrivalAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.routes.CheckArrivalsAnswersController.onPageLoad(answers.mrn))
           }
-        }
       }
     }
   }
+
 }

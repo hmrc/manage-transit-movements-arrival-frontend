@@ -26,23 +26,24 @@ class ArrivalMessageSpec extends SpecBase {
   "ArrivalMessage" - {
 
     "must be deserialisable" in {
-      val json = Json.parse("""
-          |{
-          |  "_links": {
-          |    "self": {
-          |      "href": "/customs/transits/movements/arrivals/63498209a2d89ad8/messages/634982098f02f00a"
-          |    },
-          |    "arrival": {
-          |      "href": "/customs/transits/movements/arrivals/63498209a2d89ad8"
-          |    }
-          |  },
-          |  "id": "634982098f02f00a",
-          |  "arrivalId": "63498209a2d89ad8",
-          |  "received": "2022-11-10T15:32:51.459Z",
-          |  "type": "IE007",
-          |  "status": "Success"
-          |}
-          |""".stripMargin)
+      val json =
+        Json.parse("""
+                     |{
+                     |  "_links": {
+                     |    "self": {
+                     |      "href": "/customs/transits/movements/arrivals/63498209a2d89ad8/messages/634982098f02f00a"
+                     |    },
+                     |    "arrival": {
+                     |      "href": "/customs/transits/movements/arrivals/63498209a2d89ad8"
+                     |    }
+                     |  },
+                     |  "id": "634982098f02f00a",
+                     |  "arrivalId": "63498209a2d89ad8",
+                     |  "received": "2022-11-10T15:32:51.459Z",
+                     |  "type": "IE007",
+                     |  "status": "Success"
+                     |}
+                     |""".stripMargin)
 
       val result = json.validate[ArrivalMessage]
 
@@ -54,4 +55,5 @@ class ArrivalMessageSpec extends SpecBase {
       result.get mustEqual expectedResult
     }
   }
+
 }
